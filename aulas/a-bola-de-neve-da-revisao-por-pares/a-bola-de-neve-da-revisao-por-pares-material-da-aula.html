@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divã acadêmico · Escrita Científica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#D11615;--ink:#282425;--muted:#6A6365;--line:#E6DEDE;--card:#F6F2F2;--font:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 160px}
+.slide.on{display:flex;flex-direction:column}
+.slide.on>*{flex:none}
+.slide.on::before,.slide.on::after{content:"";flex:1 1 0}
+.slide.on>h2{order:-2}
+.slide.on::before{order:-1}
+.slide.on>.prox{align-self:flex-start}
+.slide.cover.on{display:block}
+.slide.cover.on::before,.slide.cover.on::after{content:none}
+.nw{white-space:nowrap}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 48px;letter-spacing:-.01em;text-wrap:balance}
+h2 em,.cover h1 em{font-style:normal;color:var(--red)}
+p{margin:0}
+.big{font-size:40px;line-height:1.4}
+.mid{font-size:32px;line-height:1.45}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;color:var(--muted)}
+.foot .lg{display:flex;align-items:center;gap:14px}.foot .lg img.u{height:40px}.foot .lg img.d{height:40px}.foot .lg i{width:1px;height:34px;background:var(--line)}
+.foot .pg{margin-left:auto;font-weight:700;color:var(--ink)}
+/* capa */
+.cover{padding:96px 140px 0}
+.cover .logos{display:flex;align-items:center;gap:28px}.cover .logos img.u{height:96px}.cover .logos img.d{height:96px}.cover .logos i{width:2px;height:80px;background:var(--line)}
+.cover .selo{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.cover .num{margin-top:18px;font-size:34px;font-weight:600;color:var(--muted)}
+.cover h1{margin:10px 0 0;font-size:120px;line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.cover .apoio{margin-top:34px;font-size:36px;color:var(--muted);max-width:1300px}
+.cover .ver{margin-top:28px;font-size:22px;color:var(--muted)}
+.cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
+/* vídeo */
+.video{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
+.vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
+.vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vcard .tt{font-size:32px;font-weight:700;line-height:1.25}
+.vcard .dd{font-size:24px;color:var(--muted)}
+.vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
+.quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--red)}
+/* pressões */
+.falas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fala{border:2px solid var(--line);border-radius:22px;padding:52px 48px 44px;font-size:36px;line-height:1.4;position:relative}
+.fala::before{content:"“";position:absolute;top:-58px;left:36px;font-size:110px;line-height:1;color:var(--line);font-weight:800;background:#fff;padding:0 10px}
+.fala small{display:block;margin-top:18px;font-size:22px;color:var(--muted)}
+.virada{margin-top:56px;background:var(--card);color:var(--ink);border-left:8px solid var(--red);border-radius:16px;padding:40px 52px;font-size:40px;line-height:1.35;font-weight:600}
+.virada em{font-style:normal;color:var(--red)}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:330px}
+.nv{font:inherit;cursor:pointer;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 30px;text-align:left;transition:background .2s,color .2s}
+.nv b{font-size:38px;font-weight:800}.nv span{font-size:22px;color:var(--muted)}
+.nv:nth-child(1){height:42%}.nv:nth-child(2){height:68%}.nv:nth-child(3){height:100%}
+.nv[aria-pressed=true]{background:var(--red);color:#fff}.nv[aria-pressed=true] span{color:#fff;opacity:.9}
+.nv:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.base{height:6px;background:var(--ink);border-radius:3px}
+.nvtxt{margin-top:40px;min-height:170px;font-size:34px;line-height:1.45;border-left:6px solid var(--ink);padding-left:34px}
+.nvtxt b{color:var(--red)}
+.dica{font-size:22px;color:var(--muted);margin-top:14px}
+/* controles */
+#ctl{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{font:600 13px var(--font);color:#fff;background:rgba(40,36,37,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 11px;cursor:pointer}
+</style><style>
+.extremos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.ext{border-radius:22px;padding:44px 48px;background:var(--card);display:grid;gap:16px;align-content:start}
+.ext b{font-size:40px;font-weight:800}
+.ext p{font-size:32px;line-height:1.4;color:var(--muted)}
+.ext .ic{font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.dica3{display:flex;gap:28px;margin-top:20px}
+.dica3 span{font-size:110px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.tog{display:flex;gap:16px;margin-bottom:36px}
+.tog button{font:inherit;font-size:28px;font-weight:700;padding:18px 34px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.leit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.leit .col{border-left:6px solid var(--ink);padding-left:34px;display:grid;gap:14px;align-content:start}
+.leit .col h3{margin:0;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.leit .col p{font-size:34px;line-height:1.4}
+.leit .col.ensina{border-color:var(--red)}
+.prox{margin-top:60px;display:inline-flex;gap:18px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:16px 34px;font-size:28px}
+.prox b{color:var(--red)}
+</style>
+<style>
+.cover h1{font-size:110px;max-width:1640px}
+.abre{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
+.pcard{background:var(--card);border-left:8px solid var(--ink);border-radius:16px;padding:44px 48px;display:grid;gap:18px}
+.pcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.pcard .tt{font-size:32px;font-weight:700;line-height:1.3}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.dd2{border-radius:22px;padding:40px 46px;display:grid;gap:16px;align-content:start;background:var(--card)}
+.dd2.r{background:#fff;border:3px solid var(--red)}
+.dd2 .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.dd2.r .et{color:var(--red)}
+.dd2 b{font-size:38px;line-height:1.2}
+.dd2 p{font-size:28px;line-height:1.45}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.dado{background:var(--card);border-radius:18px;padding:34px 36px;display:grid;gap:12px;align-content:start}
+.dado b{font-size:64px;font-weight:800;color:var(--red);line-height:1}
+.dado p{font-size:26px;line-height:1.4}
+.dado small{font-size:19px;color:var(--muted)}
+.causas{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.causa{grid-column:span 2;background:var(--card);border-radius:18px;padding:30px 32px;display:grid;gap:10px;align-content:start}
+.causa:nth-child(4){grid-column:2/span 2}
+.causa b{font-size:30px;line-height:1.2}.causa p{font-size:24px;line-height:1.4;color:var(--muted)}
+.fonte2{font-size:20px;color:var(--muted);margin-top:24px}
+.ciclo{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:70px;align-items:center}
+.passos{display:grid;gap:14px}
+.passo{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:16px 22px;font-size:28px;color:var(--muted);transition:all .25s}
+.passo i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--muted)}
+.passo.on{border-color:var(--red);color:var(--ink);background:#fff}.passo.on i{background:var(--red);color:#fff}
+.passo.ja{color:var(--ink)}.passo.ja i{background:var(--ink);color:#fff}
+.neve{display:grid;justify-items:center;gap:26px}
+.bola{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#F6F2F2 45%,#E6DEDE 100%);border:4px solid var(--ink);transition:width .4s,height .4s;display:grid;place-items:center;font-size:30px;font-weight:800}
+.girar{font:inherit;font-size:28px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:14px;padding:18px 34px;cursor:pointer}
+.girar:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.sinal{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:70px;align-items:center}
+.grade{display:grid;grid-template-columns:repeat(10,1fr);gap:14px}
+.ms{aspect-ratio:3/4;border-radius:10px;border:3px solid transparent;display:grid;place-items:end center;padding-bottom:8px;font-size:18px;font-weight:700;color:#fff;transition:border-color .25s,transform .25s}
+.ms.sub{border-color:var(--red);transform:translateY(-8px)}
+.legq{display:flex;gap:26px;margin-top:22px;font-size:22px;color:var(--muted);align-items:center}
+.legq i{display:inline-block;width:22px;height:22px;border-radius:5px;vertical-align:-4px;margin-right:8px}
+.stxt p{font-size:30px;line-height:1.45}
+.stxt .n{font-size:96px;font-weight:800;color:var(--red);line-height:1;margin-bottom:10px}
+.cadeia{display:flex;align-items:stretch}
+.elo{flex:1;background:var(--card);border-radius:18px;padding:30px 28px;display:grid;gap:10px;align-content:start}
+.elo b{font-size:32px}.elo span{font-size:23px;color:var(--muted);line-height:1.4}
+.elo.r{background:#fff;border:3px solid var(--red)}.elo.r b{color:var(--red)}
+.seta{flex:none;width:56px;display:grid;place-items:center;font-size:44px;color:var(--muted)}
+.props{display:grid;grid-template-columns:420px minmax(0,1fr);gap:50px;align-items:start}
+.plist{display:grid;gap:12px}
+.plist button{font:inherit;font-size:25px;font-weight:700;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:16px 22px;cursor:pointer}
+.plist button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.plist button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.pdet{display:grid;gap:26px}
+.pdet div{border-left:6px solid var(--ink);padding-left:30px}
+.pdet div.r{border-color:var(--red)}
+.pdet h3{margin:0 0 10px;font-size:22px;letter-spacing:.1em;color:var(--muted)}
+.pdet p{font-size:31px;line-height:1.45}
+.pergs{display:grid;gap:12px;counter-reset:q}
+.pergs p{counter-increment:q;font-size:31px;line-height:1.35;display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:baseline}
+.pergs p::before{content:counter(q,decimal-leading-zero);font-weight:800;color:var(--red);font-size:30px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide cover" data-t="Capa">
+  <div class="logos"><img class="u" src="../../upe.png" alt="Universidade de Pernambuco (UPE)"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></div>
+  <p class="selo">ESCRITA CIENTÍFICA · PÓS-GRADUAÇÃO</p>
+  <p class="num">Divã acadêmico</p>
+  <h1>A bola de neve da <em>revisão por pares</em></h1>
+  <p class="apoio">Menos revisores, revisões menos precisas e um ciclo que se alimenta</p>
+  <p class="ver">Versão 0.1 · rascunho · dezembro de 2026</p>
+  <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
+</section>
+<section class="slide" data-t="Pergunta de abertura">
+  <div class="abre">
+    <div>
+      <p class="mid muted" style="margin-bottom:28px">Todo artigo precisa de quem o avalie…</p>
+      <p class="quote">Por que está cada vez mais difícil conseguir <em>revisores e boas revisões?</em></p>
+    </div>
+    <div class="pcard">
+      <span class="et">ANTES DE COMEÇAR</span>
+      <span class="tt">Quantos convites para revisar artigos você recebeu este ano? Quantos aceitou?</span>
+    </div>
+  </div>
+</section>
+<section class="slide" data-t="Do D2 ao D3">
+  <h2>Do sistema <em>para dentro da revisão</em></h2>
+  <div class="duas">
+    <div class="dd2"><span class="et">D2 · A BOLA DE NEVE DA PUBLICAÇÃO</span><b>O sistema</b><p>Mais artigos, editoras sob tensão, mais tempo até publicar e uma cadeia de não publicação que chega ao grupo de pesquisa inteiro.</p></div>
+    <div class="dd2 r"><span class="et">D3 · A BOLA DE NEVE DA REVISÃO POR PARES</span><b>Dentro da revisão</b><p>Quem revisa, por que revisar ficou menos atraente e como a qualidade da revisão alimenta o próprio ciclo.</p></div>
+  </div>
+</section>
+<section class="slide" data-t="Quem revisa">
+  <h2>Quem revisa, <em>e quanto custa?</em></h2>
+  <p class="big" style="margin-bottom:36px;max-width:1600px">Revisar é um trabalho voluntário e não remunerado. E está ficando mais difícil de distribuir.</p>
+  <div class="tres">
+    <div class="dado rv"><b>100 mi</b><p>de horas dedicadas à revisão por pares em 2020, o equivalente a mais de 15 mil anos de trabalho.</p><small>Aczel, Szaszi e Holcombe (2021)</small></div>
+    <div class="dado rv"><b>1,9 → 2,4</b><p>convites que um editor precisava fazer para conseguir uma revisão, de 2013 a 2017.</p><small>Publons (2018)</small></div>
+    <div class="dado rv"><b>75%</b><p>dos editores dizem que a parte mais difícil do trabalho é encontrar quem aceite revisar.</p><small>Publons (2018)</small></div>
+  </div>
+</section>
+<section class="slide" data-t="Por que revisar ficou menos atraente">
+  <h2>Por que revisar <em>ficou menos atraente</em></h2>
+  <div class="causas">
+    <div class="causa rv"><b>Não é remunerado</b><p>Quando faltam revisores, as revistas não têm um salário para oferecer.</p></div>
+    <div class="causa rv"><b>Muitas revistas</b><p>Cada vez mais periódicos disputam os mesmos revisores.</p></div>
+    <div class="causa rv"><b>Esforço concentrado</b><p>Poucas pessoas fazem a maior parte das revisões.</p></div>
+    <div class="causa rv"><b>Preprints</b><p>Revisar deixou de ser uma forma de ver antes o que é novo.</p></div>
+    <div class="causa rv"><b>O e-mail</b><p>Ficou fácil ignorar um convite, e as normas sociais aceitam isso.</p></div>
+  </div>
+  <p class="fonte2">Causas apontadas por Bergstrom e Gross (2026).</p>
+</section>
+<section class="slide" data-t="O ciclo do derretimento">
+  <h2>O ciclo do <em>derretimento da revisão</em></h2>
+  <div class="ciclo">
+    <div class="passos" id="passos">
+      <p class="passo"><i>1</i>Mais submissões chegam às revistas</p>
+      <p class="passo"><i>2</i>Os revisores ficam sobrecarregados</p>
+      <p class="passo"><i>3</i>As revisões ficam menos cuidadosas e menos precisas</p>
+      <p class="passo"><i>4</i>A seleção começa a parecer uma loteria</p>
+      <p class="passo"><i>5</i>Mais autores arriscam a revista de elite</p>
+      <p class="passo"><i>6</i>E chegam ainda mais submissões…</p>
+    </div>
+    <div class="neve"><div class="bola" id="bola"></div><button class="girar" id="girar">Girar o ciclo</button></div>
+  </div>
+  <p class="fonte2">Ciclo descrito por Bergstrom e Gross (2026).</p>
+</section>
+<section class="slide" data-t="Por que revisões ruins geram mais submissões">
+  <h2>Por que revisões ruins <em>geram mais submissões?</em></h2>
+  <p class="mid" style="margin-bottom:30px;max-width:1600px">Cada autora tem uma ideia de quão forte é o próprio trabalho. Onde ela submete depende de quanto confia na revisão.</p>
+  <div class="duas">
+    <div class="dd2 rv"><span class="et">SE A REVISÃO É CONFIÁVEL</span><b>Só arrisca quem tem um trabalho forte</b><p>A revisão costuma acertar. Com um trabalho mediano, a autora vai direto para uma revista adequada.</p></div>
+    <div class="dd2 r rv"><span class="et">SE A REVISÃO PARECE UMA LOTERIA</span><b>Todo mundo arrisca</b><p>Até um trabalho mediano pode passar por sorte. Vale tentar a revista mais disputada, que recebe muito mais artigos.</p></div>
+  </div>
+  <p class="virada rv">O ciclo se fecha: <em>revisão pior → mais submissões → revisão ainda pior.</em></p>
+</section>
+<section class="slide" data-t="Muitas revistas">
+  <h2>Muitas revistas, <em>muitas resubmissões</em></h2>
+  <div class="cadeia">
+    <div class="elo rv"><b>Revista A</b><span>2 revisores · rejeita</span></div><span class="seta rv">→</span>
+    <div class="elo rv"><b>Revista B</b><span>2 novos revisores · rejeita</span></div><span class="seta rv">→</span>
+    <div class="elo rv"><b>Revista C</b><span>2 novos revisores · aceita</span></div><span class="seta rv">=</span>
+    <div class="elo r rv"><b>6 revisões</b><span>para publicar um único artigo</span></div>
+  </div>
+  <p class="virada rv">No modelo, quanto mais revistas competem, mais rejeições e resubmissões, e maior a carga de revisão. <em>Autoras e revisoras tendem a sair perdendo.</em></p>
+  <p class="fonte2">Exemplo criado para a aula, a partir de Bergstrom e Gross (2026).</p>
+</section>
+<section class="slide" data-t="IA na revisão">
+  <h2>E quando a revisão <em>é feita por IA?</em></h2>
+  <div class="duas">
+    <div class="dado rv"><b>6,5% a 16,9%</b><p>do texto dos pareceres de grandes conferências de IA pode ter sido substancialmente modificado por modelos de linguagem.</p><small>Liang et al. (2024)</small></div>
+    <div class="dd2 rv"><span class="et">QUANDO ISSO ACONTECE MAIS</span><p>Nos pareceres em que o revisor declara menos confiança, nos entregues perto do prazo e nos de revisores que respondem menos aos autores.</p></div>
+  </div>
+  <p class="virada rv">Revisores sobrecarregados, perto do prazo, recorrem à máquina. <em>A IA pode ser mais um elo do ciclo.</em></p>
+</section>
+<section class="slide" data-t="O que poderia frear a bola">
+  <h2>O que poderia <em>frear a bola</em></h2>
+  <div class="props">
+    <div class="plist" role="group" aria-label="Propostas">
+      <button data-k="0" aria-pressed="true">Mais rejeição editorial</button>
+      <button data-k="1" aria-pressed="false">Menos rodadas de revisão</button>
+      <button data-k="2" aria-pressed="false">Pareceres que viajam</button>
+      <button data-k="3" aria-pressed="false">Remunerar ou premiar</button>
+      <button data-k="4" aria-pressed="false">Cobrar para submeter</button>
+      <button data-k="5" aria-pressed="false">Valorizar menos a revista de elite</button>
+    </div>
+    <div class="pdet"><div><h3>COMO AJUDA</h3><p id="pa"></p></div><div class="r"><h3>O CUSTO</h3><p id="pc"></p></div></div>
+  </div>
+  <p class="fonte2">Propostas discutidas por Bergstrom e Gross (2026).</p>
+</section>
+<section class="slide" data-t="Perguntas para o debate">
+  <h2>Perguntas para <em>o debate</em></h2>
+  <div class="pergs">
+    <p class="rv">Você já recusou um convite para revisar? Por quê?</p>
+    <p class="rv">A revisão por pares, no formato atual, ainda garante qualidade?</p>
+    <p class="rv">Revisar artigos deveria ser remunerado, ou reconhecido de outra forma?</p>
+    <p class="rv">É aceitável que revisores usem IA para avaliar artigos? Em que condições?</p>
+    <p class="rv">Você submeteria primeiro a uma revista de elite, mesmo achando que a chance é pequena?</p>
+    <p class="rv">Qual das propostas para frear a bola você apoiaria?</p>
+  </div>
+</section>
+<footer class="foot" id="foot" hidden><span class="lg"><img class="u" src="../../upe.png" alt="UPE"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></span><span>Escrita Científica · Divã acadêmico · A bola de neve da revisão por pares</span><span class="pg" id="pg"></span></footer>
+</div></div>
+<div id="ctl"><button id="bPrev" aria-label="Slide anterior">←</button><button id="bNext" aria-label="Próximo slide">→</button><button id="bFs">Tela cheia (F)</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')], foot=document.getElementById('foot'), pg=document.getElementById('pg');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n,fromEnd){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.rv').forEach(r=>r.classList.toggle('show',!!fromEnd));
+  foot.hidden=i===0; pg.textContent=(i+1)+' / '+slides.length;
+  if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){const r=slides[i].querySelector('.rv:not(.show)'); if(r) r.classList.add('show'); else if(i<slides.length-1) show(i+1);}
+function prev(){const s=[...slides[i].querySelectorAll('.rv.show')]; if(s.length) s[s.length-1].classList.remove('show'); else if(i>0) show(i-1,true);}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F') fs();
+});
+document.getElementById('bNext').onclick=next; document.getElementById('bPrev').onclick=prev; document.getElementById('bFs').onclick=fs;
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/); if(m && +m[1]-1!==i) show(+m[1]-1,true);});
+
+let passo=0;const ps=[...document.querySelectorAll('#passos .passo')],bola=document.getElementById('bola'),bt=document.getElementById('girar');
+function desenha(){ps.forEach((p,i)=>{p.classList.toggle('on',i===passo-1);p.classList.toggle('ja',i<passo-1);});
+  const d=90+passo*48;bola.style.width=d+'px';bola.style.height=d+'px';bola.textContent=passo?passo:'';
+  bt.textContent=passo>=ps.length?'Recomeçar':(passo?'Girar mais':'Girar o ciclo');}
+bt.onclick=()=>{passo=passo>=ps.length?0:passo+1;desenha();};desenha();
+const PR=[
+ ['O editor rejeita antes da revisão os artigos claramente fora do perfil, e menos manuscritos chegam aos revisores. No modelo, uma rejeição editorial moderada beneficia todos.','Depende da precisão do editor: bons trabalhos também podem ser barrados.'],
+ ['O editor decide sobre a versão corrigida sem uma nova rodada completa de revisão.','Mais poder de decisão concentrado em poucas pessoas.'],
+ ['Os pareceres de uma revista seguem com o artigo para a próxima (revisão em cascata ou portátil, como no Review Commons e no Peer Community In).','Exige acordo entre revistas e editoras.'],
+ ['Pagar ou dar prêmios às boas revisões atrai mais revisores.','Risco de transformar a revisão em mercadoria.'],
+ ['Um custo para submeter desestimula as tentativas muito arriscadas.','Favorece quem tem mais recursos institucionais.'],
+ ['Se publicar numa revista seletiva valer menos na avaliação, a corrida diminui.','Exige uma mudança coletiva, difícil de implementar.']];
+function setP(k){document.querySelectorAll('.plist button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  document.getElementById('pa').textContent=PR[k][0];document.getElementById('pc').textContent=PR[k][1];}
+document.querySelectorAll('.plist button').forEach(b=>b.onclick=()=>setP(b.dataset.k));setP('0');
+
+fit();
+const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0, !!m);
+}
+</script>
+</body></html>
