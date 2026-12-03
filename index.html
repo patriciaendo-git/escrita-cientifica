@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escrita Científica · dotLAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --fg:#1A1718; --muted:#6A6365; --line:#E6DEDE; --card:#F6F2F2;
+  --red:#D11615; --redText:#D11615; --dash:#D3C8C9; --ok:#1F7A4D; --okBg:#E3F2EA; --wait:#6A6365; --waitBg:#EFEAEA;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#161415; --fg:#F2EDED; --muted:#A79FA1; --line:#3A3537; --card:#221F20;
+  --red:#FF6B6A; --redText:#FF6B6A; --dash:#4A4446; --ok:#6FD3A0; --okBg:#173326; --wait:#A79FA1; --waitBg:#2A2627; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:960px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--redText)}
+header.top{display:flex;gap:20px;align-items:center;padding-bottom:28px;border-bottom:2px solid var(--red)}
+.logo{flex:none;height:76px;padding:0 12px;background:#fff;border-radius:10px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
+.logo .sep{width:1px;height:46px;background:#E6DEDE}.logo img.dotl{width:56px}
+.logo img{width:92px;height:auto}
+.top .txt{min-width:0;display:grid;gap:4px}
+h1{font-size:clamp(26px,4.6vw,38px);font-weight:800;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--redText)}
+.lede{color:var(--muted);max-width:62ch}
+.lede.prof{font-size:16px;font-weight:600;color:var(--fg)}
+section{margin-top:44px}
+h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--muted);max-width:none;margin-bottom:18px}
+.ordem{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.legend{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.legend li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.45;color:var(--muted)}
+.legend .ln{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.legend b{display:block;color:var(--fg);font-weight:700;font-size:14px;margin-bottom:2px}
+@media (max-width:620px){.legend{grid-template-columns:1fr}}
+.grupos{display:grid;gap:36px}
+.gh{display:grid;gap:2px;margin-bottom:12px;padding-left:12px;border-left:3px solid var(--red)}
+.gh h3{font-size:17px;font-weight:700}
+.gh p{font-size:14px;color:var(--muted)}
+.aulas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.aula{display:grid;grid-template-columns:52px 1fr;gap:6px 18px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.aula.on{background:var(--card);border-color:transparent}
+.aula .num{font-size:22px;font-weight:800;color:var(--redText);font-variant-numeric:tabular-nums}
+.aula .body{min-width:0;display:grid;gap:4px}
+.aula h3{font-size:16px;font-weight:700}
+.aula .body > p{font-size:14px;color:var(--muted)}
+.mats{grid-column:2/-1;list-style:none;margin:8px 0 0;padding:10px 0 0;border-top:1px dashed var(--dash);display:grid;gap:8px}
+.mat{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.mb{display:flex;gap:10px;align-items:baseline;min-width:0;flex:1 1 240px}
+.mb .tag{flex:none;width:170px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mb .ad{font-size:13px;color:var(--muted)}
+.act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meta2{font-size:12px;color:var(--muted);white-space:nowrap}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--waitBg);color:var(--wait)}
+.btn{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--red);color:#fff;border:1px solid var(--red)}
+.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.msg{font-size:12px;color:var(--muted)}
+.msg:empty{display:none}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+.aviso{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.aviso b{color:var(--fg)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+@media (max-width:620px){
+  header.top{flex-direction:column;align-items:flex-start;gap:16px}
+  .logo{height:60px}.logo img{width:72px}.logo img.dotl{width:44px}
+  .aula{grid-template-columns:40px 1fr}
+  .mats{grid-column:1/-1}
+}
+</style></head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><img src="upe.png" alt="Universidade de Pernambuco (UPE)"><span class="sep"></span><img src="logo.png" alt="dotLAB" class="dotl"></div>
+    <div class="txt">
+      <h1>Escrita <em>Científica</em></h1>
+      <p class="lede prof">Profa. Patricia Takako Endo · UPE Caruaru</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="aulas">
+    <h2 id="aulas">Aulas</h2>
+    <p class="sub">Materiais da disciplina, aula por aula: vídeo, material da aula e material de estudo.</p>
+    <p class="ordem">Materiais disponíveis</p>
+    <ol class="legend">
+      <li><span class="ln">1</span><div><b>Vídeo</b><span>curto, da professora, com a ideia central da aula</span></div></li>
+      <li><span class="ln">2</span><div><b>Material da aula</b><span>apresentação interativa usada em sala</span></div></li>
+      <li><span class="ln">3</span><div><b>Material de estudo</b><span>com texto completo para estudo aprofundado</span></div></li>
+    </ol>
+    <div class="grupos" id="lista"></div>
+    <p class="note">Os exemplos e as práticas usam artigos e projetos do dotLAB.</p>
+    <p class="aviso"><b>Sobre estes materiais.</b> Todos os materiais desta disciplina foram preparados pela Profa. Patricia Takako Endo a partir do seu próprio material de aula, com o apoio do Claude, assistente de inteligência artificial da Anthropic.</p>
+  </section>
+
+  <footer><span>dotLAB · Grupo de Pesquisa em Transformação Digital · UPE</span><span>dotlabbrazil.com.br</span></footer>
+</div>
+
+<script>
+/* Para publicar um material: preencha, dentro da aula, aula (material da aula) / material (página interativa) / apostila (material de estudo) / colab com
+   {arq:"aulas/<aula>/<arquivo>.pdf", pag:14, ver:"Versão 1.0 · novembro de 2026"}
+   (página interativa: {pagina:"aulas/<aula>/index.html", ver:"..."})
+   (no Colab, use {link:"https://colab.research.google.com/...", ver:"..."}).
+   Material sem arquivo aparece como "Em preparação". Use null para "não se aplica". */
+const AULAS = [
+  {n:"01", t:"Por que escrevemos artigos científicos?", d:"Antes do como, o porquê: escrever é compartilhar o conhecimento que produzimos, em níveis diferentes na graduação, no mestrado e no doutorado.", video:{link:"https://www.instagram.com/p/DcmYQ24qLp2/"}, aula:{pagina:"aulas/por-que-escrevemos-artigos-cientificos/por-que-escrevemos-artigos-cientificos-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/por-que-escrevemos-artigos-cientificos/por-que-escrevemos-artigos-cientificos-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"02", t:"Ler para escrever bem", d:"Como criar uma bagagem para começar a escrever: ler artigos, bem ou mal escritos, para ter referências do que fazer e do que evitar.", video:{link:"https://www.instagram.com/p/Dc4UBSjCFLW/"}, aula:{pagina:"aulas/ler-para-escrever-bem/ler-para-escrever-bem-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/ler-para-escrever-bem/ler-para-escrever-bem-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"03", t:"Quais artigos são importantes para eu ler?", d:"Filtrar os artigos pelos resumos e escolher o que ler de cada um: cada objetivo de leitura pede um tipo de leitura diferente.", video:{link:"https://www.instagram.com/p/DdJunwIi4Xt/"}, aula:{pagina:"aulas/quais-artigos-sao-importantes-para-eu-ler/quais-artigos-sao-importantes-para-eu-ler-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/quais-artigos-sao-importantes-para-eu-ler/quais-artigos-sao-importantes-para-eu-ler-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"04", t:"O que evitar no texto científico", d:"Três problemas que irritam quem revisa: falta de padronização, encheção de linguiça e título e resumo sem nexo.", video:{link:"https://www.instagram.com/p/Ddb2G6Fxjey/"}, aula:{pagina:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"05", t:"Ética e integridade na escrita", d:"Autoria, plágio e autoplágio, conflito de interesses e uso responsável de inteligência artificial.", aula:{}, apostila:{}},
+  {n:"06", t:"Da pergunta aos objetivos", d:"Pergunta de pesquisa, lacuna, hipóteses e objetivos geral e específicos.", aula:{}, apostila:{}},
+  {n:"07", t:"Busca na literatura", d:"Bases de dados, estratégia de busca e gerenciadores de referências.", aula:{}, apostila:{}},
+  {n:"08", t:"Revisão sistemática da literatura", d:"Protocolo, seleção dos estudos, extração dos dados e o fluxograma PRISMA.", aula:{}, apostila:{}},
+  {n:"09", t:"A estrutura do artigo", d:"O formato IMRaD, o título e o resumo.", aula:{}, apostila:{}},
+  {n:"10", t:"Introdução", d:"Do contexto geral à lacuna e ao objetivo do trabalho.", aula:{}, apostila:{}},
+  {n:"11", t:"Métodos", d:"Descrever o que foi feito com detalhe suficiente para outra pessoa reproduzir.", aula:{}, apostila:{}},
+  {n:"12", t:"Resultados, tabelas e figuras", d:"Apresentar os achados sem interpretar e escolher a melhor forma de mostrar os dados.", aula:{}, apostila:{}},
+  {n:"13", t:"Discussão e conclusão", d:"Interpretar os resultados, comparar com a literatura e reconhecer as limitações.", aula:{}, apostila:{}},
+  {n:"14", t:"Citações e referências", d:"Quando e como citar, normas ABNT e outros estilos.", aula:{}, apostila:{}},
+  {n:"15", t:"Escolher a revista e submeter", d:"Escopo, indicadores, revistas predatórias, carta ao editor e submissão.", aula:{}, apostila:{}},
+  {n:"16", t:"Revisão por pares", d:"Como funciona a revisão e como responder aos pareceres.", aula:{}, apostila:{}},
+  {n:"17", t:"Apresentar a pesquisa", d:"Apresentação oral e pôster em eventos científicos.", aula:{}, apostila:{}}
+];
+const GRUPOS = [
+  {t:"Fundamentos", d:"Por que escrevemos, como a leitura prepara a escrita, o que evitar no texto e quais cuidados éticos a escrita exige.", ns:["01","02","03","04","05"]},
+  {t:"Antes de escrever", d:"Da pergunta de pesquisa à literatura que sustenta o trabalho.", ns:["06","07","08"]},
+  {t:"O artigo científico", d:"Cada parte do artigo, do título às referências.", ns:["09","10","11","12","13","14"]},
+  {t:"Publicar e apresentar", d:"O caminho do manuscrito até a revista e até o público.", ns:["15","16","17"]}
+];
+const TIPOS = [["video","Vídeo"],["aula","Material da aula"],["apostila","Material de estudo"]];
+
+function preencher(box, m, tipo){
+  if(m.pagina){
+    const v=(m.ver||"").match(/Versão\s*([\d.]+)/);
+    box.innerHTML=`<span class="meta2"></span><a class="btn pri">Abrir ↗</a>`;
+    box.querySelector(".meta2").textContent=(tipo==="aula"?"Apresentação interativa":tipo==="apresentacao"?"Slides interativos":"Página interativa")+(v?` · versão ${v[1]}`:"");
+    box.querySelector("a").href=m.pagina;
+    return true;
+  }
+  if(m.arq || m.link){
+    const v=(m.ver||"").match(/Versão\s*([\d.]+)/);
+    const pptx = (m.arq||"").endsWith(".pptx");
+    const info = m.link ? (tipo==="video"?"Vídeo da professora no Instagram":"Notebook no Google Colab") : `${pptx?"PowerPoint":"PDF"} · ${m.pag} ${tipo==="slides"?"slides":"páginas"}`;
+    box.innerHTML=`<span class="meta2"></span><a class="btn sec" target="_blank" rel="noopener">Abrir ↗</a><span class="msg" aria-live="polite"></span>`;
+    box.querySelector(".meta2").textContent=info+(v?` · versão ${v[1]}`:"");
+    box.querySelector("a").href=m.arq||m.link;
+    if(pptx){ box.querySelector("a").textContent="Baixar"; box.querySelector("a").removeAttribute("target"); }
+    if(tipo==="video"){ box.querySelector("a").textContent="Assistir ↗"; box.querySelector("a").className="btn pri"; }
+    return true;
+  }
+  box.innerHTML=`<span class="st">${m.st==="rev"?"Em revisão":"Em preparação"}</span>`;
+  return false;
+}
+
+const lista=document.getElementById("lista");
+GRUPOS.forEach(gr=>{
+  const sec=document.createElement("div");
+  sec.innerHTML=`<div class="gh"><h3></h3><p></p></div><ul class="aulas"></ul>`;
+  sec.querySelector("h3").textContent=gr.t; sec.querySelector(".gh p").textContent=gr.d;
+  lista.appendChild(sec);
+  const ul=sec.querySelector("ul");
+  gr.ns.map(n=>AULAS.find(a=>a.n===n)).forEach(a=>{
+    const li=document.createElement("li"); li.className="aula";
+    li.innerHTML=`<div class="num"></div><div class="body"><h3></h3><p></p></div><ul class="mats"></ul>`;
+    li.querySelector(".num").textContent=a.n;
+    li.querySelector("h3").textContent=a.t;
+    li.querySelector(".body p").textContent=a.d;
+    const mats=li.querySelector(".mats"); let algum=false;
+    TIPOS.forEach(([k,nome])=>{
+      if(!a[k]) return;
+      const r=document.createElement("li"); r.className="mat";
+      r.innerHTML=`<div class="mb"><span class="tag"></span></div><div class="act"></div>`;
+      r.querySelector(".tag").textContent=nome;
+      if(preencher(r.querySelector(".act"), a[k], k)) algum=true;
+      mats.appendChild(r);
+    });
+    if(algum) li.classList.add("on");
+    ul.appendChild(li);
+  });
+});
+
+
+</script>
+</body></html>

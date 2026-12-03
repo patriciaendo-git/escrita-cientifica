@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 01 · Escrita Científica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#D11615;--ink:#282425;--muted:#6A6365;--line:#E6DEDE;--card:#F6F2F2;--font:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 150px}
+.slide.on{display:block}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 48px;letter-spacing:-.01em;text-wrap:balance}
+h2 em,.cover h1 em{font-style:normal;color:var(--red)}
+p{margin:0}
+.big{font-size:40px;line-height:1.4}
+.mid{font-size:32px;line-height:1.45}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;color:var(--muted)}
+.foot .lg{display:flex;align-items:center;gap:14px}.foot .lg img.u{height:40px}.foot .lg img.d{height:40px}.foot .lg i{width:1px;height:34px;background:var(--line)}
+.foot .pg{margin-left:auto;font-weight:700;color:var(--ink)}
+/* capa */
+.cover{padding:96px 140px 0}
+.cover .logos{display:flex;align-items:center;gap:28px}.cover .logos img.u{height:96px}.cover .logos img.d{height:96px}.cover .logos i{width:2px;height:80px;background:var(--line)}
+.cover .selo{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.cover .num{margin-top:18px;font-size:34px;font-weight:600;color:var(--muted)}
+.cover h1{margin:10px 0 0;font-size:120px;line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.cover .apoio{margin-top:34px;font-size:36px;color:var(--muted);max-width:1300px}
+.cover .ver{margin-top:28px;font-size:22px;color:var(--muted)}
+.cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
+/* vídeo */
+.video{display:grid;grid-template-columns:1fr 520px;gap:90px;align-items:center}
+.vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
+.vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vcard .tt{font-size:34px;font-weight:700;line-height:1.25}
+.vcard .dd{font-size:24px;color:var(--muted)}
+.vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
+.quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--red)}
+/* pressões */
+.falas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fala{border:2px solid var(--line);border-radius:22px;padding:52px 48px 44px;font-size:36px;line-height:1.4;position:relative}
+.fala::before{content:"“";position:absolute;top:-58px;left:36px;font-size:110px;line-height:1;color:var(--line);font-weight:800;background:#fff;padding:0 10px}
+.fala small{display:block;margin-top:18px;font-size:22px;color:var(--muted)}
+.virada{margin-top:56px;background:var(--card);color:var(--ink);border-left:8px solid var(--red);border-radius:16px;padding:40px 52px;font-size:40px;line-height:1.35;font-weight:600}
+.virada em{font-style:normal;color:var(--red)}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:330px}
+.nv{font:inherit;cursor:pointer;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 30px;text-align:left;transition:background .2s,color .2s}
+.nv b{font-size:38px;font-weight:800}.nv span{font-size:22px;color:var(--muted)}
+.nv:nth-child(1){height:42%}.nv:nth-child(2){height:68%}.nv:nth-child(3){height:100%}
+.nv[aria-pressed=true]{background:var(--red);color:#fff}.nv[aria-pressed=true] span{color:#fff;opacity:.9}
+.nv:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.base{height:6px;background:var(--ink);border-radius:3px}
+.nvtxt{margin-top:40px;min-height:170px;font-size:34px;line-height:1.45;border-left:6px solid var(--ink);padding-left:34px}
+.nvtxt b{color:var(--red)}
+.dica{font-size:22px;color:var(--muted);margin-top:14px}
+/* controles */
+#ctl{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{font:600 13px var(--font);color:#fff;background:rgba(40,36,37,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 11px;cursor:pointer}
+</style></head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 · Capa -->
+<section class="slide cover" data-t="Capa">
+  <div class="logos"><img class="u" src="../../upe.png" alt="Universidade de Pernambuco (UPE)"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></div>
+  <p class="selo">ESCRITA CIENTÍFICA · PÓS-GRADUAÇÃO</p>
+  <p class="num">Aula 01</p>
+  <h1>Por que escrevemos <em>artigos científicos?</em></h1>
+  <p class="apoio">Antes do como, o porquê: escrever é compartilhar o conhecimento que produzimos</p>
+  <p class="ver">Versão 1 · dezembro de 2026</p>
+  <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
+</section>
+
+<!-- 2 · Pergunta de abertura -->
+<section class="slide" data-t="Pergunta de abertura">
+  <div class="video">
+    <div>
+      <p class="mid muted" style="margin-bottom:28px">Antes de falar de resumo, introdução e resultados…</p>
+      <p class="quote">Por que a gente escreve artigo científico <em>para publicação?</em></p>
+    </div>
+    <div class="vcard">
+      <span class="et">VÍDEO DA AULA</span>
+      <span class="tt">Por que a gente escreve artigo científico para publicação?</span>
+      <span class="dd">Profa. Patricia Takako Endo · 2 min 41 s</span>
+      <a class="vbtn" href="https://www.instagram.com/p/DcmYQ24qLp2/" target="_blank" rel="noopener">Assistir ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · As pressões -->
+<section class="slide" data-t="As pressões">
+  <h2>Escrevemos só porque <em>alguém exige?</em></h2>
+  <div class="falas">
+    <p class="fala rv">Meu programa de pós-graduação exige que eu publique um artigo para defender.<small>a pressão do programa</small></p>
+    <p class="fala rv">Minha orientadora está me obrigando a escrever um artigo.<small>a pressão da orientação</small></p>
+  </div>
+  <p class="virada rv">Essas pressões existem, mas a resposta vai além delas: escrevemos porque <em>produzimos conhecimento</em> e queremos compartilhá-lo.</p>
+</section>
+
+<!-- 4 · Níveis de contribuição -->
+<section class="slide" data-t="Níveis de contribuição">
+  <h2>Toda pesquisa produz conhecimento, <em>em níveis diferentes</em></h2>
+  <div class="niveis" role="group" aria-label="Níveis de formação">
+    <button class="nv" data-k="g" aria-pressed="false"><b>Graduação</b><span>tarefa pontual</span></button>
+    <button class="nv" data-k="m" aria-pressed="false"><b>Mestrado</b><span>contribuição maior</span></button>
+    <button class="nv" data-k="d" aria-pressed="false"><b>Doutorado</b><span>avanço no estado da arte</span></button>
+  </div>
+  <div class="base"></div>
+  <p class="nvtxt" id="nvtxt">Toque em um nível para ver o que se espera da contribuição.</p>
+  <p class="dica">O nível de exigência cresce com a formação, mas em todos eles escrever e submeter faz parte de se formar pesquisadora.</p>
+</section>
+
+<footer class="foot" id="foot" hidden><span class="lg"><img class="u" src="../../upe.png" alt="UPE"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></span><span>Escrita Científica · Aula 01 · Por que escrevemos artigos científicos?</span><span class="pg" id="pg"></span></footer>
+</div></div>
+
+<div id="ctl"><button id="bPrev" aria-label="Slide anterior">←</button><button id="bNext" aria-label="Próximo slide">→</button><button id="bFs">Tela cheia (F)</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')], foot=document.getElementById('foot'), pg=document.getElementById('pg');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n,fromEnd){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.rv').forEach(r=>r.classList.toggle('show',!!fromEnd));
+  foot.hidden=i===0; pg.textContent=(i+1)+' / '+slides.length;
+  if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){const r=slides[i].querySelector('.rv:not(.show)'); if(r) r.classList.add('show'); else if(i<slides.length-1) show(i+1);}
+function prev(){const s=[...slides[i].querySelectorAll('.rv.show')]; if(s.length) s[s.length-1].classList.remove('show'); else if(i>0) show(i-1,true);}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F') fs();
+});
+document.getElementById('bNext').onclick=next; document.getElementById('bPrev').onclick=prev; document.getElementById('bFs').onclick=fs;
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/); if(m && +m[1]-1!==i) show(+m[1]-1,true);});
+const TX={g:'<b>Graduação:</b> uma tarefa mais simples e pontual, que produz conhecimento para quem fez e pode ser importante para outras estudantes.',
+          m:'<b>Mestrado:</b> o nível de exigência aumenta; é preciso uma contribuição um pouco maior.',
+          d:'<b>Doutorado:</b> é preciso uma contribuição que comprove o quanto se avançou no estado da arte daquela área específica.'};
+document.querySelectorAll('.nv').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nv').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('nvtxt').innerHTML=TX[b.dataset.k];
+});
+fit();
+const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0, !!m);
+}
+</script>
+</body></html>
