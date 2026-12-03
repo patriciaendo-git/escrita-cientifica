@@ -10,8 +10,16 @@
 html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
 #viewport{position:fixed;inset:0;display:grid;place-items:center}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
-.slide{position:absolute;inset:0;display:none;padding:110px 140px 150px}
-.slide.on{display:block}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 160px}
+.slide.on{display:flex;flex-direction:column}
+.slide.on>*{flex:none}
+.slide.on::before,.slide.on::after{content:"";flex:1 1 0}
+.slide.on>h2{order:-2}
+.slide.on::before{order:-1}
+.slide.on>.prox{align-self:flex-start}
+.slide.cover.on{display:block}
+.slide.cover.on::before,.slide.cover.on::after{content:none}
+.nw{white-space:nowrap}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
 .rv.show{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -35,10 +43,10 @@ p{margin:0}
 .cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
 /* vídeo */
-.video{display:grid;grid-template-columns:1fr 520px;gap:90px;align-items:center}
+.video{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
 .vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
 .vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
-.vcard .tt{font-size:34px;font-weight:700;line-height:1.25}
+.vcard .tt{font-size:32px;font-weight:700;line-height:1.25}
 .vcard .dd{font-size:24px;color:var(--muted)}
 .vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
 .quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
@@ -139,8 +147,8 @@ p{margin:0}
     </div>
     <div class="vcard">
       <span class="et">VÍDEO DA AULA</span>
-      <span class="tt">Quais artigos são importantes para eu ler?</span>
-      <span class="dd">Profa. Patricia Takako Endo · 2 min 49 s</span>
+      <span class="tt">Assista ao vídeo da professora</span>
+      <span class="dd">Profa. Patricia Takako Endo<br><span class="nw">2 min 49 s</span></span>
       <a class="vbtn" href="https://www.instagram.com/p/DdJunwIi4Xt/" target="_blank" rel="noopener">Assistir ↗</a>
     </div>
   </div>
