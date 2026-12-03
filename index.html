@@ -27,6 +27,7 @@ header.top{display:flex;gap:20px;align-items:center;padding-bottom:28px;border-b
 .top .txt{min-width:0;display:grid;gap:4px}
 h1{font-size:clamp(26px,4.6vw,38px);font-weight:800;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--redText)}
+.turma{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--redText);border:1.5px solid var(--red);border-radius:999px;padding:1px 10px;vertical-align:2px;white-space:nowrap}
 .lede{color:var(--muted);max-width:62ch}
 .lede.prof{font-size:16px;font-weight:600;color:var(--fg)}
 section{margin-top:44px}
@@ -66,6 +67,9 @@ h2{font-size:22px;font-weight:700;margin-bottom:6px}
 .note{margin-top:14px;font-size:13px;color:var(--muted)}
 .aviso{margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.55;color:var(--muted)}
 .aviso b{color:var(--fg)}
+.diva{margin:0 0 36px;padding:22px 22px 24px;border-radius:16px;background:var(--card)}
+.diva .aula,.diva .aula.on{background:var(--bg);border:1px solid var(--line)}
+.diva .aula .num{font-size:18px;color:var(--fg)}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
 @media (max-width:620px){
   header.top{flex-direction:column;align-items:flex-start;gap:16px}
@@ -80,9 +84,14 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display
     <div class="logo"><img src="upe.png" alt="Universidade de Pernambuco (UPE)"><span class="sep"></span><img src="logo.png" alt="dotLAB" class="dotl"></div>
     <div class="txt">
       <h1>Escrita <em>Científica</em></h1>
-      <p class="lede prof">Profa. Patricia Takako Endo · UPE Caruaru</p>
+      <p class="lede prof">Profa. Patricia Takako Endo · UPE Caruaru<span class="turma" id="turma"></span></p>
     </div>
   </header>
+<script>
+/* SEMESTRE DA TURMA: troque aqui a cada oferta da disciplina (ex.: "2027.1"). */
+const SEMESTRE = "2026.2";
+document.getElementById("turma").textContent = "Turma " + SEMESTRE;
+</script>
 
   <section aria-labelledby="aulas">
     <h2 id="aulas">Aulas</h2>
@@ -93,10 +102,15 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display
       <li><span class="ln">2</span><div><b>Material da aula</b><span>apresentação interativa usada em sala</span></div></li>
       <li><span class="ln">3</span><div><b>Material de estudo</b><span>com texto completo para estudo aprofundado</span></div></li>
     </ol>
+    <div class="diva" aria-labelledby="diva">
+      <div class="gh"><h3 id="diva">Divã acadêmico</h3><p>Encontros fora da sequência das aulas para deitar no divã e falar das angústias da vida acadêmica.</p></div>
+      <ul class="aulas" id="divalista"></ul>
+    </div>
     <div class="grupos" id="lista"></div>
     <p class="note">Os exemplos e as práticas usam artigos e projetos do dotLAB.</p>
-    <p class="aviso"><b>Sobre estes materiais.</b> Todos os materiais desta disciplina foram preparados pela Profa. Patricia Takako Endo a partir do seu próprio material de aula, com o apoio do Claude, assistente de inteligência artificial da Anthropic.</p>
   </section>
+
+  <p class="aviso"><b>Sobre estes materiais.</b> Todos os materiais desta disciplina foram preparados pela Profa. Patricia Takako Endo a partir do seu próprio material de aula, com o apoio do Claude, assistente de inteligência artificial da Anthropic.</p>
 
   <footer><span>dotLAB · Grupo de Pesquisa em Transformação Digital · UPE</span><span>dotlabbrazil.com.br</span></footer>
 </div>
@@ -111,26 +125,30 @@ const AULAS = [
   {n:"01", t:"Por que escrevemos artigos científicos?", d:"Antes do como, o porquê: escrever é compartilhar o conhecimento que produzimos, em níveis diferentes na graduação, no mestrado e no doutorado.", video:{link:"https://www.instagram.com/p/DcmYQ24qLp2/"}, aula:{pagina:"aulas/por-que-escrevemos-artigos-cientificos/por-que-escrevemos-artigos-cientificos-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/por-que-escrevemos-artigos-cientificos/por-que-escrevemos-artigos-cientificos-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
   {n:"02", t:"Ler para escrever bem", d:"Como criar uma bagagem para começar a escrever: ler artigos, bem ou mal escritos, para ter referências do que fazer e do que evitar.", video:{link:"https://www.instagram.com/p/Dc4UBSjCFLW/"}, aula:{pagina:"aulas/ler-para-escrever-bem/ler-para-escrever-bem-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/ler-para-escrever-bem/ler-para-escrever-bem-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
   {n:"03", t:"Quais artigos são importantes para eu ler?", d:"Filtrar os artigos pelos resumos e escolher o que ler de cada um: cada objetivo de leitura pede um tipo de leitura diferente.", video:{link:"https://www.instagram.com/p/DdJunwIi4Xt/"}, aula:{pagina:"aulas/quais-artigos-sao-importantes-para-eu-ler/quais-artigos-sao-importantes-para-eu-ler-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/quais-artigos-sao-importantes-para-eu-ler/quais-artigos-sao-importantes-para-eu-ler-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
-  {n:"04", t:"O que evitar no texto científico", d:"Três problemas que irritam quem revisa: falta de padronização, encheção de linguiça e título e resumo sem nexo.", video:{link:"https://www.instagram.com/p/Ddb2G6Fxjey/"}, aula:{pagina:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
-  {n:"05", t:"Ética e integridade na escrita", d:"Autoria, plágio e autoplágio, conflito de interesses e uso responsável de inteligência artificial.", aula:{}, apostila:{}},
-  {n:"06", t:"Da pergunta aos objetivos", d:"Pergunta de pesquisa, lacuna, hipóteses e objetivos geral e específicos.", aula:{}, apostila:{}},
-  {n:"07", t:"Busca na literatura", d:"Bases de dados, estratégia de busca e gerenciadores de referências.", aula:{}, apostila:{}},
-  {n:"08", t:"Revisão sistemática da literatura", d:"Protocolo, seleção dos estudos, extração dos dados e o fluxograma PRISMA.", aula:{}, apostila:{}},
-  {n:"09", t:"A estrutura do artigo", d:"O formato IMRaD, o título e o resumo.", aula:{}, apostila:{}},
-  {n:"10", t:"Introdução", d:"Do contexto geral à lacuna e ao objetivo do trabalho.", aula:{}, apostila:{}},
-  {n:"11", t:"Métodos", d:"Descrever o que foi feito com detalhe suficiente para outra pessoa reproduzir.", aula:{}, apostila:{}},
-  {n:"12", t:"Resultados, tabelas e figuras", d:"Apresentar os achados sem interpretar e escolher a melhor forma de mostrar os dados.", aula:{}, apostila:{}},
-  {n:"13", t:"Discussão e conclusão", d:"Interpretar os resultados, comparar com a literatura e reconhecer as limitações.", aula:{}, apostila:{}},
-  {n:"14", t:"Citações e referências", d:"Quando e como citar, normas ABNT e outros estilos.", aula:{}, apostila:{}},
+  {n:"04", t:"Ética e integridade na escrita", d:"Autoria, plágio e autoplágio, conflito de interesses e uso responsável de inteligência artificial.", aula:{}, apostila:{}},
+  {n:"05", t:"Da pergunta aos objetivos", d:"Pergunta de pesquisa, lacuna, hipóteses e objetivos geral e específicos.", aula:{}, apostila:{}},
+  {n:"06", t:"Busca na literatura", d:"Bases de dados, estratégia de busca e gerenciadores de referências.", aula:{}, apostila:{}},
+  {n:"07", t:"Revisão sistemática da literatura", d:"Protocolo, seleção dos estudos, extração dos dados e o fluxograma PRISMA.", aula:{}, apostila:{}},
+  {n:"08", t:"A estrutura do artigo", d:"O formato IMRaD, o título e o resumo.", aula:{}, apostila:{}},
+  {n:"09", t:"Introdução", d:"Do contexto geral à lacuna e ao objetivo do trabalho.", aula:{}, apostila:{}},
+  {n:"10", t:"Métodos", d:"Descrever o que foi feito com detalhe suficiente para outra pessoa reproduzir.", aula:{}, apostila:{}},
+  {n:"11", t:"Resultados, tabelas e figuras", d:"Apresentar os achados sem interpretar e escolher a melhor forma de mostrar os dados.", aula:{}, apostila:{}},
+  {n:"12", t:"Discussão e conclusão", d:"Interpretar os resultados, comparar com a literatura e reconhecer as limitações.", aula:{}, apostila:{}},
+  {n:"13", t:"Citações e referências", d:"Quando e como citar, normas ABNT e outros estilos.", aula:{}, apostila:{}},
+  {n:"14", t:"O que evitar no texto científico", d:"Três problemas que irritam quem revisa: falta de padronização, encheção de linguiça e título e resumo sem nexo.", video:{link:"https://www.instagram.com/p/Ddb2G6Fxjey/"}, aula:{pagina:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
   {n:"15", t:"Escolher a revista e submeter", d:"Escopo, indicadores, revistas predatórias, carta ao editor e submissão.", aula:{}, apostila:{}},
   {n:"16", t:"Revisão por pares", d:"Como funciona a revisão e como responder aos pareceres.", aula:{}, apostila:{}},
   {n:"17", t:"Apresentar a pesquisa", d:"Apresentação oral e pôster em eventos científicos.", aula:{}, apostila:{}}
 ];
 const GRUPOS = [
-  {t:"Fundamentos", d:"Por que escrevemos, como a leitura prepara a escrita, o que evitar no texto e quais cuidados éticos a escrita exige.", ns:["01","02","03","04","05"]},
-  {t:"Antes de escrever", d:"Da pergunta de pesquisa à literatura que sustenta o trabalho.", ns:["06","07","08"]},
-  {t:"O artigo científico", d:"Cada parte do artigo, do título às referências.", ns:["09","10","11","12","13","14"]},
+  {t:"Fundamentos", d:"Por que escrevemos, como a leitura prepara a escrita e quais cuidados éticos ela exige.", ns:["01","02","03","04"]},
+  {t:"Antes de escrever", d:"Da pergunta de pesquisa à literatura que sustenta o trabalho.", ns:["05","06","07"]},
+  {t:"O artigo científico", d:"Cada parte do artigo, do título às referências, e o que evitar na hora de revisar o texto.", ns:["08","09","10","11","12","13","14"]},
   {t:"Publicar e apresentar", d:"O caminho do manuscrito até a revista e até o público.", ns:["15","16","17"]}
+];
+const DIVA = [
+  {n:"D1", t:"Escrita será uma atividade humana ou da máquina?", d:"O que já aconteceu com o código, com que textos a IA aprendeu a escrever e o que acontece conosco se delegarmos a escrita e a leitura à máquina.", aula:{pagina:"aulas/escrita-humana-ou-da-maquina/escrita-humana-ou-da-maquina-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/escrita-humana-ou-da-maquina/escrita-humana-ou-da-maquina-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"D2", t:"A bola de neve da publicação científica", d:"Mais artigos, menos revisores, mais tempo até publicar e uma cadeia de não publicação que vai da estudante à líder do grupo.", aula:{pagina:"aulas/a-bola-de-neve-da-publicacao-cientifica/a-bola-de-neve-da-publicacao-cientifica-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-publicacao-cientifica/a-bola-de-neve-da-publicacao-cientifica-material-de-estudo.pdf", pag:7, ver:"Versão 1.0 · dezembro de 2026"}}
 ];
 const TIPOS = [["video","Vídeo"],["aula","Material da aula"],["apostila","Material de estudo"]];
 
@@ -157,6 +175,24 @@ function preencher(box, m, tipo){
   return false;
 }
 
+function itemAula(a){
+  const li=document.createElement("li"); li.className="aula";
+  li.innerHTML=`<div class="num"></div><div class="body"><h3></h3><p></p></div><ul class="mats"></ul>`;
+  li.querySelector(".num").textContent=a.n;
+  li.querySelector("h3").textContent=a.t;
+  li.querySelector(".body p").textContent=a.d;
+  const mats=li.querySelector(".mats"); let algum=false;
+  TIPOS.forEach(([k,nome])=>{
+    if(!a[k]) return;
+    const r=document.createElement("li"); r.className="mat";
+    r.innerHTML=`<div class="mb"><span class="tag"></span></div><div class="act"></div>`;
+    r.querySelector(".tag").textContent=nome;
+    if(preencher(r.querySelector(".act"), a[k], k)) algum=true;
+    mats.appendChild(r);
+  });
+  if(algum) li.classList.add("on");
+  return li;
+}
 const lista=document.getElementById("lista");
 GRUPOS.forEach(gr=>{
   const sec=document.createElement("div");
@@ -164,26 +200,9 @@ GRUPOS.forEach(gr=>{
   sec.querySelector("h3").textContent=gr.t; sec.querySelector(".gh p").textContent=gr.d;
   lista.appendChild(sec);
   const ul=sec.querySelector("ul");
-  gr.ns.map(n=>AULAS.find(a=>a.n===n)).forEach(a=>{
-    const li=document.createElement("li"); li.className="aula";
-    li.innerHTML=`<div class="num"></div><div class="body"><h3></h3><p></p></div><ul class="mats"></ul>`;
-    li.querySelector(".num").textContent=a.n;
-    li.querySelector("h3").textContent=a.t;
-    li.querySelector(".body p").textContent=a.d;
-    const mats=li.querySelector(".mats"); let algum=false;
-    TIPOS.forEach(([k,nome])=>{
-      if(!a[k]) return;
-      const r=document.createElement("li"); r.className="mat";
-      r.innerHTML=`<div class="mb"><span class="tag"></span></div><div class="act"></div>`;
-      r.querySelector(".tag").textContent=nome;
-      if(preencher(r.querySelector(".act"), a[k], k)) algum=true;
-      mats.appendChild(r);
-    });
-    if(algum) li.classList.add("on");
-    ul.appendChild(li);
-  });
+  gr.ns.map(n=>AULAS.find(a=>a.n===n)).forEach(a=>ul.appendChild(itemAula(a)));
 });
-
-
+const divalista=document.getElementById("divalista");
+DIVA.forEach(a=>divalista.appendChild(itemAula(a)));
 </script>
 </body></html>
