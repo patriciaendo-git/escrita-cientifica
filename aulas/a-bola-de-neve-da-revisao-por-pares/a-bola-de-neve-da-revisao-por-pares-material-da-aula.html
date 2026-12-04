@@ -149,6 +149,16 @@ p{margin:0}
 .pdet div.r{border-color:var(--red)}
 .pdet h3{margin:0 0 10px;font-size:22px;letter-spacing:.1em;color:var(--muted)}
 .pdet p{font-size:31px;line-height:1.45}
+.contas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.ctl{display:grid;gap:26px}
+.ctl label{display:grid;grid-template-columns:300px 1fr 90px;gap:20px;align-items:center;font-size:27px;font-weight:600}
+.ctl input{width:100%;accent-color:#D11615;height:36px}
+.ctl output{font-size:32px;font-weight:800;text-align:right}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.res div{background:var(--card);border-radius:18px;padding:26px 30px;display:grid;gap:4px}
+.res b{font-size:64px;font-weight:800;line-height:1}
+.res span{font-size:24px;color:var(--muted)}
+.res .z{background:#fff;border:3px solid var(--red)}.res .z b{color:var(--red)}
 .pergs{display:grid;gap:12px;counter-reset:q}
 .pergs p{counter-increment:q;font-size:31px;line-height:1.35;display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:baseline}
 .pergs p::before{content:counter(q,decimal-leading-zero);font-weight:800;color:var(--red);font-size:30px}
@@ -162,18 +172,20 @@ p{margin:0}
   <p class="num">Divã acadêmico</p>
   <h1>A bola de neve da <em>revisão por pares</em></h1>
   <p class="apoio">Menos revisores, revisões menos precisas e um ciclo que se alimenta</p>
-  <p class="ver">Versão 0.1 · rascunho · dezembro de 2026</p>
+  <p class="ver">Versão 1 · dezembro de 2026</p>
   <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
 </section>
 <section class="slide" data-t="Pergunta de abertura">
-  <div class="abre">
+  <div class="video">
     <div>
       <p class="mid muted" style="margin-bottom:28px">Todo artigo precisa de quem o avalie…</p>
-      <p class="quote">Por que está cada vez mais difícil conseguir <em>revisores e boas revisões?</em></p>
+      <p class="quote">Quanto uma pesquisadora ganha para <em>revisar um artigo científico?</em></p>
     </div>
-    <div class="pcard">
-      <span class="et">ANTES DE COMEÇAR</span>
-      <span class="tt">Quantos convites para revisar artigos você recebeu este ano? Quantos aceitou?</span>
+    <div class="vcard">
+      <span class="et">VÍDEO DA AULA</span>
+      <span class="tt">Assista ao vídeo da professora</span>
+      <span class="dd">Profa. Patricia Takako Endo<br><span class="nw">2 min 37 s</span></span>
+      <a class="vbtn" href="https://www.instagram.com/reel/DYrodFqCtie/" target="_blank" rel="noopener">Assistir ↗</a>
     </div>
   </div>
 </section>
@@ -184,19 +196,38 @@ p{margin:0}
     <div class="dd2 r"><span class="et">D3 · A BOLA DE NEVE DA REVISÃO POR PARES</span><b>Dentro da revisão</b><p>Quem revisa, por que revisar ficou menos atraente e como a qualidade da revisão alimenta o próprio ciclo.</p></div>
   </div>
 </section>
+<section class="slide" data-t="Faça as contas">
+  <h2>Faça as contas: <em>quantos revisores um evento precisa?</em></h2>
+  <div class="contas">
+    <div class="ctl">
+      <label>Submissões<input type="range" id="c_sub" min="10" max="300" step="10" value="50"><output id="o_sub"></output></label>
+      <label>Revisões por artigo<input type="range" id="c_rev" min="1" max="5" value="3"><output id="o_rev"></output></label>
+      <label>Artigos por revisor<input type="range" id="c_apr" min="1" max="6" value="2"><output id="o_apr"></output></label>
+      <label>Minutos por revisão<input type="range" id="c_min" min="15" max="120" step="5" value="35"><output id="o_min"></output></label>
+    </div>
+    <div class="res">
+      <div><b id="r_revs"></b><span>revisões</span></div>
+      <div><b id="r_pess"></b><span>revisores</span></div>
+      <div><b id="r_hor"></b><span>horas de trabalho</span></div>
+      <div class="z"><b>R$ 0</b><span>pagos a quem revisa</span></div>
+    </div>
+  </div>
+  <p class="fonte2">Cenário da professora: 50 submissões, 3 revisões por artigo, 2 artigos por revisor e de 30 a 40 minutos por revisão crítica, muitas vezes com prazo de uma semana, dois dias ou até o mesmo dia.</p>
+</section>
 <section class="slide" data-t="Quem revisa">
   <h2>Quem revisa, <em>e quanto custa?</em></h2>
-  <p class="big" style="margin-bottom:36px;max-width:1600px">Revisar é um trabalho voluntário e não remunerado. E está ficando mais difícil de distribuir.</p>
+  <p class="mid" style="margin-bottom:30px;max-width:1600px">Revisar é um trabalho voluntário e não remunerado. E está ficando mais difícil de distribuir.</p>
   <div class="tres">
     <div class="dado rv"><b>100 mi</b><p>de horas dedicadas à revisão por pares em 2020, o equivalente a mais de 15 mil anos de trabalho.</p><small>Aczel, Szaszi e Holcombe (2021)</small></div>
     <div class="dado rv"><b>1,9 → 2,4</b><p>convites que um editor precisava fazer para conseguir uma revisão, de 2013 a 2017.</p><small>Publons (2018)</small></div>
     <div class="dado rv"><b>75%</b><p>dos editores dizem que a parte mais difícil do trabalho é encontrar quem aceite revisar.</p><small>Publons (2018)</small></div>
   </div>
+  <p class="virada rv">É a "ciência por amor", no Brasil e no mundo inteiro. <em>Resultado: mesmo em revistas renomadas, a primeira revisão pode levar de 3 a 6 meses.</em></p>
 </section>
 <section class="slide" data-t="Por que revisar ficou menos atraente">
   <h2>Por que revisar <em>ficou menos atraente</em></h2>
   <div class="causas">
-    <div class="causa rv"><b>Não é remunerado</b><p>Quando faltam revisores, as revistas não têm um salário para oferecer.</p></div>
+    <div class="causa rv"><b>Sem retorno</b><p>Com tantas demandas na vida acadêmica, fica difícil revisar sem nenhum retorno, e as revistas não têm salário para oferecer.</p></div>
     <div class="causa rv"><b>Muitas revistas</b><p>Cada vez mais periódicos disputam os mesmos revisores.</p></div>
     <div class="causa rv"><b>Esforço concentrado</b><p>Poucas pessoas fazem a maior parte das revisões.</p></div>
     <div class="causa rv"><b>Preprints</b><p>Revisar deixou de ser uma forma de ver antes o que é novo.</p></div>
@@ -245,7 +276,7 @@ p{margin:0}
     <div class="dado rv"><b>6,5% a 16,9%</b><p>do texto dos pareceres de grandes conferências de IA pode ter sido substancialmente modificado por modelos de linguagem.</p><small>Liang et al. (2024)</small></div>
     <div class="dd2 rv"><span class="et">QUANDO ISSO ACONTECE MAIS</span><p>Nos pareceres em que o revisor declara menos confiança, nos entregues perto do prazo e nos de revisores que respondem menos aos autores.</p></div>
   </div>
-  <p class="virada rv">Revisores sobrecarregados, perto do prazo, recorrem à máquina. <em>A IA pode ser mais um elo do ciclo.</em></p>
+  <p class="virada rv">O que é pior: ficar sem a revisão de uma pesquisadora, <em>ou receber uma revisão rasa feita pelo ChatGPT?</em></p>
 </section>
 <section class="slide" data-t="O que poderia frear a bola">
   <h2>O que poderia <em>frear a bola</em></h2>
@@ -265,11 +296,11 @@ p{margin:0}
 <section class="slide" data-t="Perguntas para o debate">
   <h2>Perguntas para <em>o debate</em></h2>
   <div class="pergs">
+    <p class="rv">Como vocês acham que podemos resolver o problema da revisão de artigos científicos?</p>
     <p class="rv">Você já recusou um convite para revisar? Por quê?</p>
-    <p class="rv">A revisão por pares, no formato atual, ainda garante qualidade?</p>
     <p class="rv">Revisar artigos deveria ser remunerado, ou reconhecido de outra forma?</p>
-    <p class="rv">É aceitável que revisores usem IA para avaliar artigos? Em que condições?</p>
-    <p class="rv">Você submeteria primeiro a uma revista de elite, mesmo achando que a chance é pequena?</p>
+    <p class="rv">O que é pior: ficar sem revisão humana ou receber uma revisão rasa feita por IA?</p>
+    <p class="rv">A revisão por pares, no formato atual, ainda garante qualidade?</p>
     <p class="rv">Qual das propostas para frear a bola você apoiaria?</p>
   </div>
 </section>
@@ -306,6 +337,12 @@ function desenha(){ps.forEach((p,i)=>{p.classList.toggle('on',i===passo-1);p.cla
   const d=90+passo*48;bola.style.width=d+'px';bola.style.height=d+'px';bola.textContent=passo?passo:'';
   bt.textContent=passo>=ps.length?'Recomeçar':(passo?'Girar mais':'Girar o ciclo');}
 bt.onclick=()=>{passo=passo>=ps.length?0:passo+1;desenha();};desenha();
+function conta(){const g=id=>+document.getElementById(id).value;const sub=g('c_sub'),rev=g('c_rev'),apr=g('c_apr'),mi=g('c_min');
+  [['o_sub',sub],['o_rev',rev],['o_apr',apr],['o_min',mi]].forEach(([i,v])=>document.getElementById(i).textContent=v);
+  const tot=sub*rev;document.getElementById('r_revs').textContent=tot.toLocaleString('pt-BR');
+  document.getElementById('r_pess').textContent=Math.ceil(tot/apr).toLocaleString('pt-BR');
+  document.getElementById('r_hor').textContent=Math.round(tot*mi/60).toLocaleString('pt-BR');}
+['c_sub','c_rev','c_apr','c_min'].forEach(i=>document.getElementById(i).addEventListener('input',conta));conta();
 const PR=[
  ['O editor rejeita antes da revisão os artigos claramente fora do perfil, e menos manuscritos chegam aos revisores. No modelo, uma rejeição editorial moderada beneficia todos.','Depende da precisão do editor: bons trabalhos também podem ser barrados.'],
  ['O editor decide sobre a versão corrigida sem uma nova rodada completa de revisão.','Mais poder de decisão concentrado em poucas pessoas.'],

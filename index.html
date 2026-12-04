@@ -106,6 +106,10 @@ document.getElementById("turma").textContent = "Turma " + SEMESTRE;
       <div class="gh"><h3 id="diva">Divã acadêmico</h3><p>Encontros fora da sequência das aulas para deitar no divã e falar das angústias da vida acadêmica.</p></div>
       <ul class="aulas" id="divalista"></ul>
     </div>
+    <div class="diva" aria-labelledby="vida">
+      <div class="gh"><h3 id="vida">Vida acadêmica</h3><p>A carreira de quem pesquisa: títulos, etapas e caminhos que aparecem no currículo e na hora de escrever sobre a própria trajetória.</p></div>
+      <ul class="aulas" id="vidalista"></ul>
+    </div>
     <div class="grupos" id="lista"></div>
     <p class="note">Os exemplos e as práticas usam artigos e projetos do dotLAB.</p>
   </section>
@@ -149,7 +153,11 @@ const GRUPOS = [
 const DIVA = [
   {n:"D1", t:"Escrita será uma atividade humana ou da máquina?", d:"O que já aconteceu com o código, com que textos a IA aprendeu a escrever e o que acontece conosco se delegarmos a escrita e a leitura à máquina.", aula:{pagina:"aulas/escrita-humana-ou-da-maquina/escrita-humana-ou-da-maquina-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/escrita-humana-ou-da-maquina/escrita-humana-ou-da-maquina-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}},
   {n:"D2", t:"A bola de neve da publicação científica", d:"Mais artigos, editoras sob tensão, mais tempo até publicar e uma cadeia de não publicação que vai da estudante à líder do grupo.", aula:{pagina:"aulas/a-bola-de-neve-da-publicacao-cientifica/a-bola-de-neve-da-publicacao-cientifica-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-publicacao-cientifica/a-bola-de-neve-da-publicacao-cientifica-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}, apoio:{arq:"aulas/a-bola-de-neve-da-publicacao-cientifica/o-problema-das-editoras-material-de-apoio.pdf", pag:8, ver:"Versão 1.0 · dezembro de 2026"}},
-  {n:"D3", t:"A bola de neve da revisão por pares", d:"Quem revisa, por que revisar ficou menos atraente e o ciclo em que revisões menos precisas geram ainda mais submissões.", aula:{pagina:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-da-aula.html", ver:"Versão 0.1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-de-estudo.pdf", pag:6, ver:"Versão 0.1 · dezembro de 2026"}}
+  {n:"D3", t:"A bola de neve da revisão por pares", d:"Quanto custa revisar, por que revisar ficou menos atraente e o ciclo em que revisões menos precisas geram ainda mais submissões.", video:{link:"https://www.instagram.com/reel/DYrodFqCtie/"}, aula:{pagina:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-de-estudo.pdf", pag:7, ver:"Versão 1.0 · dezembro de 2026"}}
+];
+const VIDA = [
+  {n:"V1", t:"Quais são as titulações acadêmicas?", d:"Da graduação ao doutorado, por que o pós-doutorado é estágio e não título, e o que é a livre-docência.", video:{link:"https://www.instagram.com/reel/DUlLlOHDtpY/"}, aula:{pagina:"aulas/quais-sao-as-titulacoes-academicas/quais-sao-as-titulacoes-academicas-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/quais-sao-as-titulacoes-academicas/quais-sao-as-titulacoes-academicas-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"V2", t:"Como usar a criatividade na escrita científica?", d:"Escrita literária e escrita científica, onde a criatividade cabe na pesquisa e como fazer um título criativo que continue informativo.", video:{link:"https://www.instagram.com/reel/DRMsDY1jnWj/"}, aula:{pagina:"aulas/como-usar-a-criatividade-na-escrita-cientifica/como-usar-a-criatividade-na-escrita-cientifica-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/como-usar-a-criatividade-na-escrita-cientifica/como-usar-a-criatividade-na-escrita-cientifica-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}}
 ];
 const TIPOS = [["video","Vídeo"],["aula","Material da aula"],["apostila","Material de estudo"],["apoio","Material de apoio"]];
 
@@ -205,5 +213,7 @@ GRUPOS.forEach(gr=>{
 });
 const divalista=document.getElementById("divalista");
 DIVA.forEach(a=>divalista.appendChild(itemAula(a)));
+const vidalista=document.getElementById("vidalista");
+VIDA.forEach(a=>vidalista.appendChild(itemAula(a)));
 </script>
 </body></html>

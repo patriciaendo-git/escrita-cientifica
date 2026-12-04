@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vida acadêmica · Escrita Científica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#D11615;--ink:#282425;--muted:#6A6365;--line:#E6DEDE;--card:#F6F2F2;--font:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 160px}
+.slide.on{display:flex;flex-direction:column}
+.slide.on>*{flex:none}
+.slide.on::before,.slide.on::after{content:"";flex:1 1 0}
+.slide.on>h2{order:-2}
+.slide.on::before{order:-1}
+.slide.on>.prox{align-self:flex-start}
+.slide.cover.on{display:block}
+.slide.cover.on::before,.slide.cover.on::after{content:none}
+.nw{white-space:nowrap}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 48px;letter-spacing:-.01em;text-wrap:balance}
+h2 em,.cover h1 em{font-style:normal;color:var(--red)}
+p{margin:0}
+.big{font-size:40px;line-height:1.4}
+.mid{font-size:32px;line-height:1.45}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;color:var(--muted)}
+.foot .lg{display:flex;align-items:center;gap:14px}.foot .lg img.u{height:40px}.foot .lg img.d{height:40px}.foot .lg i{width:1px;height:34px;background:var(--line)}
+.foot .pg{margin-left:auto;font-weight:700;color:var(--ink)}
+/* capa */
+.cover{padding:96px 140px 0}
+.cover .logos{display:flex;align-items:center;gap:28px}.cover .logos img.u{height:96px}.cover .logos img.d{height:96px}.cover .logos i{width:2px;height:80px;background:var(--line)}
+.cover .selo{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.cover .num{margin-top:18px;font-size:34px;font-weight:600;color:var(--muted)}
+.cover h1{margin:10px 0 0;font-size:120px;line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.cover .apoio{margin-top:34px;font-size:36px;color:var(--muted);max-width:1300px}
+.cover .ver{margin-top:28px;font-size:22px;color:var(--muted)}
+.cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
+/* vídeo */
+.video{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
+.vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
+.vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vcard .tt{font-size:32px;font-weight:700;line-height:1.25}
+.vcard .dd{font-size:24px;color:var(--muted)}
+.vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
+.quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--red)}
+/* pressões */
+.falas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fala{border:2px solid var(--line);border-radius:22px;padding:52px 48px 44px;font-size:36px;line-height:1.4;position:relative}
+.fala::before{content:"“";position:absolute;top:-58px;left:36px;font-size:110px;line-height:1;color:var(--line);font-weight:800;background:#fff;padding:0 10px}
+.fala small{display:block;margin-top:18px;font-size:22px;color:var(--muted)}
+.virada{margin-top:56px;background:var(--card);color:var(--ink);border-left:8px solid var(--red);border-radius:16px;padding:40px 52px;font-size:40px;line-height:1.35;font-weight:600}
+.virada em{font-style:normal;color:var(--red)}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:330px}
+.nv{font:inherit;cursor:pointer;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 30px;text-align:left;transition:background .2s,color .2s}
+.nv b{font-size:38px;font-weight:800}.nv span{font-size:22px;color:var(--muted)}
+.nv:nth-child(1){height:42%}.nv:nth-child(2){height:68%}.nv:nth-child(3){height:100%}
+.nv[aria-pressed=true]{background:var(--red);color:#fff}.nv[aria-pressed=true] span{color:#fff;opacity:.9}
+.nv:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.base{height:6px;background:var(--ink);border-radius:3px}
+.nvtxt{margin-top:40px;min-height:170px;font-size:34px;line-height:1.45;border-left:6px solid var(--ink);padding-left:34px}
+.nvtxt b{color:var(--red)}
+.dica{font-size:22px;color:var(--muted);margin-top:14px}
+/* controles */
+#ctl{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{font:600 13px var(--font);color:#fff;background:rgba(40,36,37,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 11px;cursor:pointer}
+</style><style>
+.extremos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.ext{border-radius:22px;padding:44px 48px;background:var(--card);display:grid;gap:16px;align-content:start}
+.ext b{font-size:40px;font-weight:800}
+.ext p{font-size:32px;line-height:1.4;color:var(--muted)}
+.ext .ic{font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.dica3{display:flex;gap:28px;margin-top:20px}
+.dica3 span{font-size:110px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.tog{display:flex;gap:16px;margin-bottom:36px}
+.tog button{font:inherit;font-size:28px;font-weight:700;padding:18px 34px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.leit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.leit .col{border-left:6px solid var(--ink);padding-left:34px;display:grid;gap:14px;align-content:start}
+.leit .col h3{margin:0;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.leit .col p{font-size:34px;line-height:1.4}
+.leit .col.ensina{border-color:var(--red)}
+.prox{margin-top:60px;display:inline-flex;gap:18px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:16px 34px;font-size:28px}
+.prox b{color:var(--red)}
+</style>
+<style>
+.cover h1{font-size:116px;max-width:1640px}
+.esc{display:grid;grid-template-columns:600px minmax(0,1fr);gap:70px;align-items:center}
+.degraus{display:grid;gap:14px}
+.dg{font:inherit;cursor:pointer;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;transition:all .2s}
+.dg small{font-size:20px;font-weight:600;color:var(--muted)}
+.dg.tr{border-style:dashed}
+.dg[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.dg[aria-pressed=true] small{color:#fff;opacity:.85}
+.dg:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.ficha{display:grid;gap:22px}
+.ficha h3{margin:0;font-size:44px;font-weight:800;line-height:1.15}
+.ficha p.o{font-size:29px;line-height:1.45}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fl div{background:var(--card);border-radius:14px;padding:18px 24px;display:grid;gap:4px}
+.fl span{font-size:19px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.fl b{font-size:28px;line-height:1.25}
+.fl .r{background:#fff;border:3px solid var(--red)}.fl .r b{color:var(--red)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cd{background:var(--card);border-radius:20px;padding:38px 40px;display:grid;gap:14px;align-content:start}
+.cd .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.cd b{font-size:40px;line-height:1.15}.cd p{font-size:27px;line-height:1.45}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cam{border-radius:22px;padding:40px 46px;display:grid;gap:16px;align-content:start;background:var(--card)}
+.cam.r{background:#fff;border:3px solid var(--red)}
+.cam .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}.cam.r .et{color:var(--red)}
+.cam b{font-size:40px;line-height:1.15}
+.cam ul{margin:0;padding-left:30px;font-size:28px;line-height:1.5}
+.cam p{font-size:25px;color:var(--muted);line-height:1.4}
+.alerta{margin-top:40px;display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;border:3px solid var(--red);border-radius:16px;padding:28px 36px;font-size:29px;line-height:1.4}
+.alerta i{font-style:normal;width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:34px}
+.anos{display:grid;grid-template-columns:2fr 4fr;gap:24px}
+.ano{border-radius:20px;padding:34px 38px;display:grid;gap:10px;align-content:start;background:var(--card)}
+.ano.d{background:var(--ink);color:#fff}
+.ano .n{font-size:84px;font-weight:800;line-height:1;color:var(--red)}.ano.d .n{color:#fff}
+.ano b{font-size:36px}.ano p{font-size:27px;line-height:1.45;opacity:.9}
+.tab{width:100%;border-collapse:collapse;font-size:29px}
+.tab th{background:var(--ink);color:#fff;text-align:left;font-weight:700;padding:16px 28px}
+.tab td{border-bottom:2px solid var(--line);padding:14px 28px}
+.tab td:first-child{width:380px}
+.tab td:first-child{font-weight:600}
+.tab .s{color:var(--ink);font-weight:800}.tab .n{color:var(--red);font-weight:800}
+.visoes{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.vis{border-radius:22px;padding:44px 48px;display:grid;gap:18px;align-content:start;background:var(--card)}
+.vis .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.vis b{font-size:40px;line-height:1.2}.vis p{font-size:28px;line-height:1.45}
+.linha{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:20px}
+.linha::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:4px;background:var(--line)}
+.mk{position:relative;display:grid;align-content:start;justify-items:center;gap:18px;text-align:center;padding:0 18px}
+.mk i{width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:24px}
+.mk.r i{border-color:var(--red);background:var(--red);color:#fff}
+.mk b{font-size:30px;line-height:1.2}.mk span{font-size:23px;color:var(--muted);line-height:1.4}
+.ld{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:70px;align-items:center}
+.ld ul{margin:0;padding-left:34px;font-size:31px;line-height:1.55;display:grid;gap:10px}
+.ld .cd{background:#fff;border:3px solid var(--red)}
+.quiz{display:grid;gap:16px}
+.qz{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:16px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:16px 16px 16px 30px}
+.qz p{font-size:29px;line-height:1.35}
+.qz button{font:inherit;font-size:24px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:14px 0;cursor:pointer}
+.qz button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.qz.ok{border-color:var(--ink);background:var(--card)}.qz.no{border-color:var(--red)}
+.qz .fb{grid-column:1/-1;font-size:24px;color:var(--muted);line-height:1.4}
+.qz.no .fb b{color:var(--red)}.qz.ok .fb b{color:var(--ink)}
+.pergs{display:grid;gap:14px;counter-reset:q}
+.pergs p{counter-increment:q;font-size:33px;line-height:1.35;display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:baseline}
+.pergs p::before{content:counter(q,decimal-leading-zero);font-weight:800;color:var(--red);font-size:30px}
+.fonte2{font-size:20px;color:var(--muted);margin-top:26px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide cover" data-t="Capa">
+  <div class="logos"><img class="u" src="../../upe.png" alt="Universidade de Pernambuco (UPE)"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></div>
+  <p class="selo">ESCRITA CIENTÍFICA · PÓS-GRADUAÇÃO</p>
+  <p class="num">Vida acadêmica</p>
+  <h1>Quais são as <em>titulações acadêmicas?</em></h1>
+  <p class="apoio">Da graduação à livre-docência, e por que ninguém é pós-doutor</p>
+  <p class="ver">Versão 1 · dezembro de 2026</p>
+  <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
+</section>
+<section class="slide" data-t="Pergunta de abertura">
+  <div class="video">
+    <div>
+      <p class="mid muted" style="margin-bottom:28px">Você já ouviu falar em pós-doutorado…</p>
+      <p class="quote">Existe alguém <em class="nw">pós-doutor?</em></p>
+    </div>
+    <div class="vcard">
+      <span class="et">VÍDEO DA AULA</span>
+      <span class="tt">Assista ao vídeo da professora</span>
+      <span class="dd">Profa. Patricia Takako Endo<br><span class="nw">4 min 1 s</span></span>
+      <a class="vbtn" href="https://www.instagram.com/reel/DUlLlOHDtpY/" target="_blank" rel="noopener">Assistir ↗</a>
+    </div>
+  </div>
+</section>
+<section class="slide" data-t="O caminho das titulações">
+  <h2>O caminho <em>das titulações</em></h2>
+  <div class="esc">
+    <div class="degraus" role="group" aria-label="Etapas">
+      <button class="dg" data-k="0" aria-pressed="true">Graduação<small>bacharel · licenciado · tecnólogo</small></button>
+      <button class="dg" data-k="1" aria-pressed="false">Especialização<small>lato sensu</small></button>
+      <button class="dg" data-k="2" aria-pressed="false">Mestrado<small>stricto sensu</small></button>
+      <button class="dg" data-k="3" aria-pressed="false">Doutorado<small>stricto sensu</small></button>
+      <button class="dg tr" data-k="4" aria-pressed="false">Pós-doutorado<small>estágio</small></button>
+      <button class="dg" data-k="5" aria-pressed="false">Livre-docência<small>concurso</small></button>
+    </div>
+    <div class="ficha">
+      <h3 id="f_t"></h3>
+      <p class="o" id="f_o"></p>
+      <div class="fl">
+        <div><span>DURAÇÃO</span><b id="f_d"></b></div>
+        <div><span>TRABALHO FINAL</span><b id="f_tf"></b></div>
+        <div id="f_rbox"><span>O QUE VOCÊ RECEBE</span><b id="f_r"></b></div>
+        <div><span>CONFERE TÍTULO?</span><b id="f_c"></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-t="Graduação">
+  <h2>Na graduação, <em>três títulos possíveis</em></h2>
+  <div class="tres">
+    <div class="cd rv"><span class="et">BACHARELADO</span><b>Bacharel</b><p>Formação ampla numa área do conhecimento, para o exercício profissional.</p></div>
+    <div class="cd rv"><span class="et">LICENCIATURA</span><b>Licenciado</b><p>Formação de professoras e professores para a educação básica.</p></div>
+    <div class="cd rv"><span class="et">CURSO SUPERIOR DE TECNOLOGIA</span><b>Tecnólogo</b><p>Formação mais curta e voltada a uma área profissional específica.</p></div>
+  </div>
+  <p class="virada rv">As três são graduações completas. <em>Todas habilitam a fazer uma pós-graduação.</em></p>
+</section>
+<section class="slide" data-t="Dois caminhos na pós-graduação">
+  <h2>Dois caminhos <em>na pós-graduação</em></h2>
+  <div class="duas">
+    <div class="cam rv"><span class="et">LATO SENSU</span><b>Especialização e MBA</b><ul><li>Mínimo de 360 horas</li><li>Foco na atuação profissional</li><li>Certificado de especialista</li></ul><p>Não confere título de mestre ou doutor.</p></div>
+    <div class="cam r rv"><span class="et">STRICTO SENSU</span><b>Mestrado e doutorado</b><ul><li>Acadêmico ou profissional</li><li>Dissertação ou tese defendida diante de uma banca</li><li>Diploma de mestre ou de doutor</li></ul><p>Cursos avaliados pela CAPES e reconhecidos pelo MEC.</p></div>
+  </div>
+  <div class="alerta rv"><i>!</i><p><b>O mestrado profissional também é stricto sensu.</b> Ele é voltado à prática profissional, mas dá o mesmo título de mestre que o mestrado acadêmico.</p></div>
+</section>
+<section class="slide" data-t="Mestrado e doutorado">
+  <h2>Mestrado e doutorado: <em>a titulação mais alta</em></h2>
+  <div class="anos">
+    <div class="ano rv"><span class="n">2</span><b>anos de mestrado</b><p>Em geral. Forma para a pesquisa e termina com a defesa de uma dissertação.</p></div>
+    <div class="ano d rv"><span class="n">4</span><b>anos de doutorado</b><p>Em geral, depois do mestrado. Estudo aprofundado numa área muito específica, para trazer uma contribuição original, defendida numa tese.</p></div>
+  </div>
+  <p class="virada rv">O doutorado é o <em>maior grau de titulação acadêmica.</em> Depois dele, não existe outro título de pós-graduação.</p>
+</section>
+<section class="slide" data-t="Pós-doutorado não é título">
+  <h2>Pós-doutorado <em>é estágio, não título</em></h2>
+  <table class="tab rv">
+    <tr><th></th><th>Doutorado</th><th>Estágio pós-doutoral</th></tr>
+    <tr><td>Quem pode fazer</td><td>Em geral, quem tem mestrado</td><td>Quem já tem doutorado</td></tr>
+    <tr><td>Defende uma tese?</td><td class="s">Sim</td><td class="n">Não</td></tr>
+    <tr><td>Recebe diploma?</td><td class="s">Sim</td><td class="n">Não</td></tr>
+    <tr><td>Confere título?</td><td class="s">Sim, de doutor</td><td class="n">Não</td></tr>
+  </table>
+  <p class="virada rv" style="margin-top:44px">Ninguém é pós-doutor. A pessoa é doutora e <em>fez um pós-doutorado</em> em alguma instituição.</p>
+</section>
+<section class="slide" data-t="Duas visões do pós-doutorado">
+  <h2>Duas visões <em>do pós-doutorado</em></h2>
+  <div class="visoes">
+    <div class="vis rv"><span class="et">NO BRASIL</span><b>Coisa de quem já tem muita experiência</b><p>O pós-doutorado costuma ser visto como algo para quem está há muito tempo na academia e já é uma pesquisadora renomada.</p></div>
+    <div class="vis rv"><span class="et">NOS ESTADOS UNIDOS E NA EUROPA</span><b>O primeiro passo depois do doutorado</b><p>É uma posição de início de carreira: quem acabou de terminar o doutorado faz um ou dois anos de pós-doutorado para começar a ser vista como pesquisadora.</p></div>
+  </div>
+  <p class="virada rv">A professora viveu as duas: <em>na Irlanda, era pesquisadora júnior; no Brasil, só pôde se afastar depois de quase dez anos de universidade.</em></p>
+</section>
+<section class="slide" data-t="Livre-docência">
+  <h2>Livre-docência: <em>um título para docentes</em></h2>
+  <div class="ld">
+    <ul>
+      <li class="rv">Concedida por uma universidade, mediante concurso público de títulos e provas.</li>
+      <li class="rv">Só pode se inscrever quem já tem o título de doutor.</li>
+      <li class="rv">Exige escrever uma tese e defendê-la diante de uma banca, além de outras provas.</li>
+      <li class="rv">Existe em algumas universidades; na USP, na Unicamp e na Unesp, é requisito para chegar a professor titular.</li>
+    </ul>
+    <div class="cd rv"><span class="et">NA UPE</span><b>Junto com o concurso de associado</b><p>A professora fez a livre-docência junto com o concurso para professora associada da UPE: defendeu uma tese e foi aprovada por uma banca.</p></div>
+  </div>
+  <p class="fonte2">Lei nº 5.802/1972 e Decreto nº 76.119/1975.</p>
+</section>
+<section class="slide" data-t="A trajetória da professora">
+  <h2>A trajetória <em>da professora</em></h2>
+  <div class="linha">
+    <div class="mk rv"><i>1</i><b>Doutorado</b><span>em Ciência da Computação, na UFPE</span></div>
+    <div class="mk rv"><i>2</i><b>Docente na UPE</b><span>quase dez anos antes do afastamento</span></div>
+    <div class="mk rv"><i>3</i><b>Pós-doutorado</b><span>dois anos na Dublin City University (DCU), na Irlanda</span></div>
+    <div class="mk r rv"><i>4</i><b>Livre-docência</b><span>na UPE, com tese e banca</span></div>
+  </div>
+  <p class="virada rv">Professora livre-docente da UPE, <em>doutora em Ciência da Computação</em>, com estágio pós-doutoral na DCU.</p>
+</section>
+<section class="slide" data-t="Certo ou errado">
+  <h2>Certo ou errado: <em>como escrever no currículo?</em></h2>
+  <div class="quiz" id="quiz">
+    <div class="qz" data-c="0"><p>"Fulana é pós-doutora pela DCU."</p><button data-v="1">Certo</button><button data-v="0">Errado</button><p class="fb" hidden></p></div>
+    <div class="qz" data-c="1"><p>"Doutora em Ciência da Computação (UFPE), com estágio pós-doutoral na DCU."</p><button data-v="1">Certo</button><button data-v="0">Errado</button><p class="fb" hidden></p></div>
+    <div class="qz" data-c="0"><p>"Mestrado profissional é uma pós-graduação lato sensu."</p><button data-v="1">Certo</button><button data-v="0">Errado</button><p class="fb" hidden></p></div>
+    <div class="qz" data-c="1"><p>"Livre-docente é um título obtido por concurso, depois do doutorado."</p><button data-v="1">Certo</button><button data-v="0">Errado</button><p class="fb" hidden></p></div>
+  </div>
+</section>
+<section class="slide" data-t="Perguntas para conversar">
+  <h2>Perguntas <em>para conversar</em></h2>
+  <div class="pergs">
+    <p class="rv">Qual caminho de pós-graduação você seguiu até aqui, e por quê?</p>
+    <p class="rv">Por que será que, no Brasil, o pós-doutorado é visto como algo para pesquisadoras experientes?</p>
+    <p class="rv">Você faria um pós-doutorado logo depois do doutorado? Em que país?</p>
+    <p class="rv">Como a sua titulação aparece hoje no seu Currículo Lattes e no LinkedIn?</p>
+  </div>
+</section>
+<footer class="foot" id="foot" hidden><span class="lg"><img class="u" src="../../upe.png" alt="UPE"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></span><span>Escrita Científica · Vida acadêmica · Quais são as titulações acadêmicas?</span><span class="pg" id="pg"></span></footer>
+</div></div>
+<div id="ctl"><button id="bPrev" aria-label="Slide anterior">←</button><button id="bNext" aria-label="Próximo slide">→</button><button id="bFs">Tela cheia (F)</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')], foot=document.getElementById('foot'), pg=document.getElementById('pg');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n,fromEnd){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.rv').forEach(r=>r.classList.toggle('show',!!fromEnd));
+  foot.hidden=i===0; pg.textContent=(i+1)+' / '+slides.length;
+  if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){const r=slides[i].querySelector('.rv:not(.show)'); if(r) r.classList.add('show'); else if(i<slides.length-1) show(i+1);}
+function prev(){const s=[...slides[i].querySelectorAll('.rv.show')]; if(s.length) s[s.length-1].classList.remove('show'); else if(i>0) show(i-1,true);}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F') fs();
+});
+document.getElementById('bNext').onclick=next; document.getElementById('bPrev').onclick=prev; document.getElementById('bFs').onclick=fs;
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/); if(m && +m[1]-1!==i) show(+m[1]-1,true);});
+
+const ET=[
+ ['Graduação','Bacharelado, licenciatura ou curso superior de tecnologia. A porta de entrada para a pós-graduação.','De 2 a 5 anos, conforme o curso','Depende do curso','Diploma de graduação','Sim: bacharel, licenciado ou tecnólogo'],
+ ['Especialização','Pós-graduação lato sensu, com foco na atuação profissional. Inclui os MBAs.','Mínimo de 360 horas','Depende do curso','Certificado de especialista','Não confere título acadêmico'],
+ ['Mestrado','Pós-graduação stricto sensu, acadêmica ou profissional. Forma para a pesquisa ou para a prática profissional avançada.','Cerca de 2 anos','Dissertação, defendida diante de uma banca','Diploma de mestre','Sim: mestre'],
+ ['Doutorado','Pós-graduação stricto sensu. Estudo aprofundado numa área muito específica, com uma contribuição original.','Cerca de 4 anos','Tese, defendida diante de uma banca','Diploma de doutor','Sim: doutor, a maior titulação'],
+ ['Pós-doutorado','Estágio de pesquisa feito por quem já é doutora, em geral numa instituição diferente.','Em geral, de 1 a 2 anos','Nenhum: não há tese nem defesa','Nenhum diploma','Não'],
+ ['Livre-docência','Título concedido por algumas universidades a docentes que já são doutores, mediante concurso.','Um concurso, não um curso','Tese, defendida diante de uma banca, e outras provas','Título de livre-docente','Sim: livre-docente']];
+function setE(k){document.querySelectorAll('.dg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  const e=ET[+k];['f_t','f_o','f_d','f_tf','f_r','f_c'].forEach((id,i)=>document.getElementById(id).textContent=e[i]);
+  document.getElementById('f_rbox').className=(k==='4')?'r':'';}
+document.querySelectorAll('.dg').forEach(b=>b.onclick=()=>setE(b.dataset.k));setE('0');
+const FB=['Não existe o título de pós-doutor: ela é doutora e fez um pós-doutorado na DCU.','Assim fica claro qual é o título (doutora) e onde foi o estágio.','O mestrado profissional é stricto sensu e dá o título de mestre. Lato sensu são as especializações e os MBAs.','A livre-docência é um concurso público de títulos e provas, aberto só a quem já é doutor.'];
+document.querySelectorAll('.qz').forEach((q,i)=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.v===q.dataset.c;q.classList.remove('ok','no');q.classList.add(ok?'ok':'no');
+  const fb=q.querySelector('.fb');fb.hidden=false;fb.innerHTML='<b>'+(ok?'Isso mesmo. ':'Não é bem assim. ')+'</b>'+FB[i];}));
+
+fit();
+const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0, !!m);
+}
+</script>
+</body></html>
