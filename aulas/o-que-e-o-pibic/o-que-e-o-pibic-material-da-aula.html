@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vida acadêmica · Escrita Científica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#D11615;--ink:#282425;--muted:#6A6365;--line:#E6DEDE;--card:#F6F2F2;--font:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 160px}
+.slide.on{display:flex;flex-direction:column}
+.slide.on>*{flex:none}
+.slide.on::before,.slide.on::after{content:"";flex:1 1 0}
+.slide.on>h2{order:-2}
+.slide.on::before{order:-1}
+.slide.on>.prox{align-self:flex-start}
+.slide.cover.on{display:block}
+.slide.cover.on::before,.slide.cover.on::after{content:none}
+.nw{white-space:nowrap}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 48px;letter-spacing:-.01em;text-wrap:balance}
+h2 em,.cover h1 em{font-style:normal;color:var(--red)}
+p{margin:0}
+.big{font-size:40px;line-height:1.4}
+.mid{font-size:32px;line-height:1.45}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;color:var(--muted)}
+.foot .lg{display:flex;align-items:center;gap:14px}.foot .lg img.u{height:40px}.foot .lg img.d{height:40px}.foot .lg i{width:1px;height:34px;background:var(--line)}
+.foot .pg{margin-left:auto;font-weight:700;color:var(--ink)}
+/* capa */
+.cover{padding:96px 140px 0}
+.cover .logos{display:flex;align-items:center;gap:28px}.cover .logos img.u{height:96px}.cover .logos img.d{height:96px}.cover .logos i{width:2px;height:80px;background:var(--line)}
+.cover .selo{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.cover .num{margin-top:18px;font-size:34px;font-weight:600;color:var(--muted)}
+.cover h1{margin:10px 0 0;font-size:120px;line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.cover .apoio{margin-top:34px;font-size:36px;color:var(--muted);max-width:1300px}
+.cover .ver{margin-top:28px;font-size:22px;color:var(--muted)}
+.cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
+/* vídeo */
+.video{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
+.vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
+.vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vcard .tt{font-size:32px;font-weight:700;line-height:1.25}
+.vcard .dd{font-size:24px;color:var(--muted)}
+.vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
+.quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--red)}
+/* pressões */
+.falas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fala{border:2px solid var(--line);border-radius:22px;padding:52px 48px 44px;font-size:36px;line-height:1.4;position:relative}
+.fala::before{content:"“";position:absolute;top:-58px;left:36px;font-size:110px;line-height:1;color:var(--line);font-weight:800;background:#fff;padding:0 10px}
+.fala small{display:block;margin-top:18px;font-size:22px;color:var(--muted)}
+.virada{margin-top:56px;background:var(--card);color:var(--ink);border-left:8px solid var(--red);border-radius:16px;padding:40px 52px;font-size:40px;line-height:1.35;font-weight:600}
+.virada em{font-style:normal;color:var(--red)}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:330px}
+.nv{font:inherit;cursor:pointer;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 30px;text-align:left;transition:background .2s,color .2s}
+.nv b{font-size:38px;font-weight:800}.nv span{font-size:22px;color:var(--muted)}
+.nv:nth-child(1){height:42%}.nv:nth-child(2){height:68%}.nv:nth-child(3){height:100%}
+.nv[aria-pressed=true]{background:var(--red);color:#fff}.nv[aria-pressed=true] span{color:#fff;opacity:.9}
+.nv:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.base{height:6px;background:var(--ink);border-radius:3px}
+.nvtxt{margin-top:40px;min-height:170px;font-size:34px;line-height:1.45;border-left:6px solid var(--ink);padding-left:34px}
+.nvtxt b{color:var(--red)}
+.dica{font-size:22px;color:var(--muted);margin-top:14px}
+/* controles */
+#ctl{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{font:600 13px var(--font);color:#fff;background:rgba(40,36,37,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 11px;cursor:pointer}
+</style><style>
+.extremos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.ext{border-radius:22px;padding:44px 48px;background:var(--card);display:grid;gap:16px;align-content:start}
+.ext b{font-size:40px;font-weight:800}
+.ext p{font-size:32px;line-height:1.4;color:var(--muted)}
+.ext .ic{font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.dica3{display:flex;gap:28px;margin-top:20px}
+.dica3 span{font-size:110px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.tog{display:flex;gap:16px;margin-bottom:36px}
+.tog button{font:inherit;font-size:28px;font-weight:700;padding:18px 34px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.leit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.leit .col{border-left:6px solid var(--ink);padding-left:34px;display:grid;gap:14px;align-content:start}
+.leit .col h3{margin:0;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.leit .col p{font-size:34px;line-height:1.4}
+.leit .col.ensina{border-color:var(--red)}
+.prox{margin-top:60px;display:inline-flex;gap:18px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:16px 34px;font-size:28px}
+.prox b{color:var(--red)}
+</style>
+<style>
+.cover h1{font-size:124px;max-width:1640px}
+.abre2{display:grid;grid-template-columns:minmax(0,1fr) 520px 520px;gap:40px;align-items:center}
+.vc2{background:var(--card);border-radius:22px;padding:36px 40px;display:grid;gap:12px}
+.vc2 .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vc2 .tt{font-size:30px;font-weight:700;line-height:1.25}
+.vc2 .dd{font-size:22px;color:var(--muted);line-height:1.4}
+.vc2 a{justify-self:start;margin-top:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:22px;border-radius:999px;padding:12px 26px}
+.sigla{display:grid;gap:30px;justify-items:center;text-align:center}
+.letras{display:flex;gap:22px}
+.letras span{width:150px;height:170px;border-radius:22px;background:var(--card);display:grid;place-items:center;font-size:110px;font-weight:800;color:var(--ink)}
+.letras span.r{background:var(--red);color:#fff}
+.expl{font-size:46px;font-weight:700;line-height:1.3}
+.expl b{color:var(--red)}
+.linha{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;margin-top:10px}
+.linha::before{content:"";position:absolute;left:8%;right:8%;top:40px;height:4px;background:var(--line)}
+.mk{position:relative;display:grid;justify-items:center;align-content:start;gap:14px;text-align:center;padding:0 30px}
+.mk i{width:84px;height:84px;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:24px}
+.mk.r i{background:var(--red);border-color:var(--red);color:#fff}
+.mk b{font-size:34px;line-height:1.2}.mk span{font-size:25px;color:var(--muted);line-height:1.4}
+.nota2{margin-top:40px;display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;border:3px solid var(--red);border-radius:16px;padding:24px 34px;font-size:26px;line-height:1.4}
+.nota2>i{font-style:normal;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cam{border-radius:22px;padding:40px 46px;display:grid;gap:16px;align-content:start;background:var(--card)}
+.cam.r{background:#fff;border:3px solid var(--red)}
+.cam .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}.cam.r .et{color:var(--red)}
+.cam b{font-size:38px;line-height:1.2}
+.cam p{font-size:28px;line-height:1.45}
+.fluxo{display:grid;gap:30px}
+.passos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ps{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:18px 12px;display:grid;gap:10px;justify-items:center;text-align:center;font-size:23px;font-weight:700;line-height:1.2}
+.ps i{font-style:normal;width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;font-weight:800}
+.ps[aria-pressed=true]{border-color:var(--red)}
+.ps[aria-pressed=true] i{background:var(--red);color:#fff}
+.ps:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.pdet{display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+.pdet div{background:var(--card);border-radius:18px;padding:30px 36px;display:grid;gap:10px;align-content:start}
+.pdet div:first-child{background:#fff;border:3px solid var(--red)}
+.pdet span{font-size:19px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.pdet div:first-child span{color:var(--red)}
+.pdet b{font-size:34px;line-height:1.2}
+.pdet p{font-size:27px;line-height:1.45}
+.regras{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.rg{background:var(--card);border-radius:20px;padding:32px 32px;display:grid;gap:10px;align-content:start}
+.rg .n{font-size:58px;font-weight:800;color:var(--red);line-height:1}
+.rg b{font-size:29px;line-height:1.2}.rg p{font-size:24px;line-height:1.4}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.fm{border-radius:20px;padding:32px 32px;display:grid;gap:12px;align-content:start;background:var(--card)}
+.fm.r{background:#fff;border:3px solid var(--red)}
+.fm .sg{font-size:40px;font-weight:800;color:var(--red)}
+.fm b{font-size:26px;line-height:1.25}.fm p{font-size:24px;line-height:1.4}
+.ninho{display:grid;grid-template-columns:760px minmax(0,1fr);gap:60px;align-items:center}
+.nx{border-radius:28px;padding:30px 34px 34px;display:grid;gap:18px}
+.nx>span{font-size:20px;font-weight:700;letter-spacing:.12em}
+.n1{background:var(--card)}.n1>span{color:var(--muted)}
+.n2{background:#fff;border:2px solid var(--line)}.n2>span{color:var(--muted)}
+.n3{background:var(--red);color:#fff}.n3>span{color:#fff}
+.n3 b{font-size:32px}
+.ninho ul{margin:0;padding-left:32px;font-size:28px;line-height:1.5;display:grid;gap:12px}
+.visao{border-left:8px solid var(--red);background:var(--card);border-radius:0 22px 22px 0;padding:44px 52px;display:grid;gap:18px}
+.visao .et{font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.visao p{font-size:36px;line-height:1.45}
+.visao em{font-style:normal;font-weight:700}
+.quiz{display:grid;gap:14px}
+.qz{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:16px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px 16px 14px 30px}
+.qz p{font-size:28px;line-height:1.35}
+.qz button{font:inherit;font-size:24px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:12px 0;cursor:pointer}
+.qz button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.qz.ok{border-color:var(--ink);background:var(--card)}.qz.no{border-color:var(--red)}
+.qz .fb{grid-column:1/-1;font-size:23px;color:var(--muted);line-height:1.4}
+.qz.no .fb b{color:var(--red)}.qz.ok .fb b{color:var(--ink)}
+.comecar{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cc{background:var(--card);border-radius:20px;padding:34px 34px;display:grid;gap:12px;align-content:start}
+.cc .n{font-size:58px;font-weight:800;color:var(--red);line-height:1}
+.cc b{font-size:29px;line-height:1.2}.cc p{font-size:24px;line-height:1.4}
+.pergs{display:grid;gap:14px;counter-reset:q}
+.pergs p{counter-increment:q;font-size:33px;line-height:1.35;display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:baseline}
+.pergs p::before{content:counter(q,decimal-leading-zero);font-weight:800;color:var(--red);font-size:30px}
+.fonte2{font-size:20px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide cover" data-t="Capa">
+  <div class="logos"><img class="u" src="../../upe.png" alt="Universidade de Pernambuco (UPE)"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></div>
+  <p class="selo">ESCRITA CIENTÍFICA · PÓS-GRADUAÇÃO</p>
+  <p class="num">Vida acadêmica</p>
+  <h1>O que é o <em>PIBIC?</em></h1>
+  <p class="apoio">Iniciação científica na graduação: como funciona, quem pode participar e por que vale a pena</p>
+  <p class="ver">Versão 2 · dezembro de 2026</p>
+  <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
+</section>
+<section class="slide" data-t="Pergunta de abertura">
+  <div class="abre2">
+    <div>
+      <p class="mid muted" style="margin-bottom:28px">Antes de mestrado e doutorado, existe um jeito de experimentar a pesquisa…</p>
+      <p class="quote">Já ouviram falar em <em>iniciação científica?</em></p>
+    </div>
+    <div class="vc2"><span class="et">VÍDEO 1</span><span class="tt">O que é o PIBIC</span><span class="dd">Profa. Patricia Takako Endo<br><span class="nw">2 min 52 s</span></span><a href="https://www.instagram.com/reel/DVZPQrgAU0P/" target="_blank" rel="noopener">Assistir ↗</a></div>
+    <div class="vc2"><span class="et">VÍDEO 2</span><span class="tt">Como funciona o PIBIC</span><span class="dd">Profa. Patricia Takako Endo<br><span class="nw">2 min 12 s</span></span><a href="https://www.instagram.com/reel/DVizeCLjn0V/" target="_blank" rel="noopener">Assistir ↗</a></div>
+  </div>
+</section>
+<section class="slide" data-t="A sigla">
+  <h2>O que quer dizer <em>PIBIC</em></h2>
+  <div class="sigla">
+    <div class="letras rv"><span>P</span><span>I</span><span>B</span><span class="r">I</span><span class="r">C</span></div>
+    <p class="expl rv">Programa Institucional de Bolsas de <b>Iniciação Científica</b></p>
+    <p class="mid muted rv" style="max-width:1300px">Um programa que estimula estudantes ainda na graduação a desenvolver projetos de pesquisa, com a orientação de uma professora ou de um professor.</p>
+  </div>
+</section>
+<section class="slide" data-t="Um pouco de história">
+  <h2>Um pouco <em>de história</em></h2>
+  <div class="linha">
+    <div class="mk rv"><i>1951</i><b>Nasce o CNPq</b><span>Conselho Nacional de Desenvolvimento Científico e Tecnológico. Desde então, concede bolsas de iniciação científica.</span></div>
+    <div class="mk r rv"><i>1988</i><b>Nasce o PIBIC</b><span>As bolsas passam a ser concedidas às instituições, que selecionam os projetos e os estudantes.</span></div>
+    <div class="mk rv"><i>hoje</i><b>Uma família de programas</b><span>PIBIC, PIBIC-Af, PIBITI e PIBIC-EM, regidos pela Portaria CNPq nº 2.539/2025.</span></div>
+  </div>
+  <div class="nota2 rv"><i>!</i><p>No vídeo, 1951 aparece como o ano de criação do PIBIC. As bolsas de iniciação científica existem desde 1951, com a criação do CNPq; o PIBIC, como programa institucional, foi criado em 1988. O nome oficial do CNPq é Conselho Nacional de Desenvolvimento Científico e Tecnológico.</p></div>
+  <p class="fonte2">Referências: Massi e Queiroz (2010), Estudos sobre iniciação científica no Brasil: uma revisão, <i>Cadernos de Pesquisa</i>, v. 40, n. 139; CNPq, Portaria nº 2.539, de 17 de novembro de 2025 (DOU, 19 nov. 2025), alterada pela Portaria nº 2.634, de 10 de fevereiro de 2026.</p>
+</section>
+<section class="slide" data-t="Por que existe">
+  <h2>Por que o PIBIC <em>existe</em></h2>
+  <div class="duas">
+    <div class="cam rv"><span class="et">A CARREIRA DE PESQUISA</span><b>Passa pelo mestrado e pelo doutorado</b><p>No Brasil, para construir uma carreira de pesquisadora, é preciso cursar e concluir um mestrado e um doutorado.</p></div>
+    <div class="cam rv"><span class="et">A GRADUAÇÃO</span><b>Não tem foco em pesquisa</b><p>Na graduação, o foco costuma ser a formação mais tecnológica e profissional, não fazer ciência.</p></div>
+  </div>
+  <p class="virada rv">A iniciação científica é a chance de <em>experimentar como é fazer ciência</em> ainda na graduação.</p>
+</section>
+<section class="slide" data-t="Como funciona">
+  <h2>Como funciona, <em>passo a passo</em></h2>
+  <div class="fluxo">
+    <div class="passos" role="group" aria-label="Etapas">
+      <button class="ps" data-k="0" aria-pressed="true"><i>1</i>Cotas para a universidade</button>
+      <button class="ps" data-k="1" aria-pressed="false"><i>2</i>Edital interno</button>
+      <button class="ps" data-k="2" aria-pressed="false"><i>3</i>Projeto aprovado</button>
+      <button class="ps" data-k="3" aria-pressed="false"><i>4</i>Estudante indicado</button>
+      <button class="ps" data-k="4" aria-pressed="false"><i>5</i>12 meses de pesquisa</button>
+      <button class="ps" data-k="5" aria-pressed="false"><i>6</i>Relatório e apresentação</button>
+    </div>
+    <div class="pdet">
+      <div><span>O QUE ACONTECE</span><b id="f_t"></b><p id="f_o"></p></div>
+      <div><span>QUEM PARTICIPA</span><p id="f_q"></p></div>
+    </div>
+  </div>
+  <p class="fonte2">Etapas gerais; datas e exigências mudam de instituição para instituição. CNPq, Manual do bolsista de iniciação científica e tecnológica.</p>
+</section>
+<section class="slide" data-t="Dois caminhos para a bolsa">
+  <h2>Dois caminhos <em>para a bolsa</em></h2>
+  <div class="duas">
+    <div class="cam r rv"><span class="et">NA SUA UNIVERSIDADE</span><b>Editais internos</b><p>A universidade recebe cotas de bolsas do CNPq e abre editais internos para os projetos das professoras e dos professores.</p></div>
+    <div class="cam rv"><span class="et">NO SEU ESTADO</span><b>Fundações de amparo à pesquisa</b><p>As fundações estaduais também abrem editais de iniciação científica. Em Pernambuco, é a FACEPE.</p></div>
+  </div>
+  <p class="virada rv">Quem pede a bolsa é a orientadora ou o orientador; <em>quem envia as propostas ao CNPq são as universidades.</em></p>
+</section>
+<section class="slide" data-t="As regras da bolsa">
+  <h2>As regras <em>da bolsa</em></h2>
+  <div class="regras">
+    <div class="rg rv"><span class="n">12</span><b>meses de duração</b><p>A bolsa dura um ano, de setembro a agosto, e pode ser renovada com um novo projeto.</p></div>
+    <div class="rg rv"><span class="n">R$ 700</span><b>por mês</b><p>Valor atual da bolsa de iniciação científica do CNPq.</p></div>
+    <div class="rg rv"><span class="n">0</span><b>vínculo empregatício</b><p>Durante a bolsa, nada de emprego com carteira assinada ou outro trabalho remunerado.</p></div>
+    <div class="rg rv"><span class="n">20 h</span><b>por semana no projeto</b><p>Além das aulas da graduação, em geral 20 horas semanais dedicadas à pesquisa.</p></div>
+  </div>
+  <p class="virada rv">Via de regra, todo mundo que faz PIBIC é bolsista. <em>Algumas universidades, como a UPE, também aceitam o PIBIC voluntário, sem bolsa.</em></p>
+  <p class="fonte2">Valor: editais PIBIC/CNPq 2026–2027. A carga horária vem da fala da professora e varia conforme o edital da instituição.</p>
+</section>
+<section class="slide" data-t="A família de programas">
+  <h2>Uma família <em>de programas</em></h2>
+  <div class="fam">
+    <div class="fm r rv"><span class="sg">PIBIC</span><b>Iniciação Científica</b><p>Estudantes de graduação.</p></div>
+    <div class="fm rv"><span class="sg">PIBIC-Af</span><b>Ações Afirmativas</b><p>Bolsas de graduação reservadas às políticas de ações afirmativas.</p></div>
+    <div class="fm rv"><span class="sg">PIBITI</span><b>Desenvolvimento Tecnológico e Inovação</b><p>Iniciação com foco em tecnologia e inovação.</p></div>
+    <div class="fm rv"><span class="sg">PIBIC-EM</span><b>Ensino Médio</b><p>Estudantes do ensino médio; a bolsa atual é de R$ 300 por mês.</p></div>
+  </div>
+  <p class="fonte2">No vídeo, o programa tecnológico aparece como "PIBIT"; o nome oficial é PIBITI, Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação. CNPq.</p>
+</section>
+<section class="slide" data-t="Onde o seu projeto se encaixa">
+  <h2>Onde o seu projeto <em>se encaixa</em></h2>
+  <div class="ninho">
+    <div class="nx n1 rv"><span>PROJETO FINANCIADO · CNPq OU OUTRO ÓRGÃO DE FOMENTO</span>
+      <div class="nx n2"><span>PROJETO DE MESTRADO OU DE DOUTORADO</span>
+        <div class="nx n3"><span>O SEU PLANO DE INICIAÇÃO CIENTÍFICA</span><b>Uma parte do projeto maior</b></div>
+      </div>
+    </div>
+    <ul>
+      <li class="rv">Em geral, o projeto de PIBIC faz parte de um projeto maior.</li>
+      <li class="rv">Você trabalha com outras pesquisadoras e pesquisadores do grupo de pesquisa.</li>
+      <li class="rv">Nos projetos da professora, alunos de mestrado, de doutorado e de iniciação científica trabalham juntos.</li>
+    </ul>
+  </div>
+</section>
+<section class="slide" data-t="Na visão da professora">
+  <h2>Na visão <em>da professora</em></h2>
+  <div class="visao rv">
+    <span class="et">SOBRE ORIENTAR NO PIBIC</span>
+    <p>A proximidade com quem orienta é fundamental. Os alunos de PIBIC ainda estão "muito verdinhos", aprendendo. Por isso, é preciso que aprendam direitinho, desde a base, para formar pesquisadores com <em>rigor metodológico e rigor sistematizado</em> no processo de avaliação e de experimentos.</p>
+    <p><em>A iniciação científica muda completamente o seu caminhar dentro da graduação.</em></p>
+  </div>
+</section>
+<section class="slide" data-t="Como começar">
+  <h2>Quer fazer PIBIC? <em>Por onde começar</em></h2>
+  <div class="comecar">
+    <div class="cc rv"><span class="n">1</span><b>Descubra o que te interessa</b><p>Que temas das disciplinas te deixaram com vontade de saber mais?</p></div>
+    <div class="cc rv"><span class="n">2</span><b>Procure uma professora</b><p>Converse com quem pesquisa o tema sobre a possibilidade de fazer iniciação científica.</p></div>
+    <div class="cc rv"><span class="n">3</span><b>Acompanhe os editais</b><p>Os ciclos começam em setembro; os editais internos costumam abrir antes.</p></div>
+    <div class="cc rv"><span class="n">4</span><b>Crie o seu Currículo Lattes</b><p>A plataforma do CNPq onde ficam registradas a sua formação e a sua produção.</p></div>
+  </div>
+</section>
+<section class="slide" data-t="Perguntas para conversar">
+  <h2>Perguntas <em>para conversar</em></h2>
+  <div class="pergs">
+    <p class="rv">Que tema da graduação você gostaria de investigar mais a fundo?</p>
+    <p class="rv">O que você espera aprender numa iniciação científica que as disciplinas não ensinam?</p>
+    <p class="rv">Por que o CNPq proíbe vínculo empregatício durante a bolsa? Isso é justo com todos os estudantes?</p>
+    <p class="rv">Faz sentido levar a iniciação científica para o ensino médio, como no PIBIC-EM?</p>
+  </div>
+</section>
+<footer class="foot" id="foot" hidden><span class="lg"><img class="u" src="../../upe.png" alt="UPE"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></span><span>Escrita Científica · Vida acadêmica · O que é o PIBIC?</span><span class="pg" id="pg"></span></footer>
+</div></div>
+<div id="ctl"><button id="bPrev" aria-label="Slide anterior">←</button><button id="bNext" aria-label="Próximo slide">→</button><button id="bFs">Tela cheia (F)</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')], foot=document.getElementById('foot'), pg=document.getElementById('pg');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n,fromEnd){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.rv').forEach(r=>r.classList.toggle('show',!!fromEnd));
+  foot.hidden=i===0; pg.textContent=(i+1)+' / '+slides.length;
+  if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){const r=slides[i].querySelector('.rv:not(.show)'); if(r) r.classList.add('show'); else if(i<slides.length-1) show(i+1);}
+function prev(){const s=[...slides[i].querySelectorAll('.rv.show')]; if(s.length) s[s.length-1].classList.remove('show'); else if(i>0) show(i-1,true);}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F') fs();
+});
+document.getElementById('bNext').onclick=next; document.getElementById('bPrev').onclick=prev; document.getElementById('bFs').onclick=fs;
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/); if(m && +m[1]-1!==i) show(+m[1]-1,true);});
+
+const FL=[
+ ['Cotas para a universidade','A universidade concorre às chamadas do CNPq e recebe um número de bolsas para distribuir.','A instituição e o CNPq.'],
+ ['Edital interno','A universidade abre um edital para os projetos de pesquisa. Também há editais das fundações estaduais, como a FACEPE.','A universidade e as professoras e os professores.'],
+ ['Projeto aprovado','A orientadora ou o orientador, com título de doutor, submete um projeto e um plano de trabalho para a estudante.','Orientador e comitê de avaliação.'],
+ ['Estudante indicado','Com o projeto aprovado, a orientadora indica a estudante que vai desenvolver o plano de trabalho.','Orientador e estudante.'],
+ ['12 meses de pesquisa','A estudante cursa as disciplinas e dedica parte da semana ao projeto, junto com o grupo de pesquisa.','Estudante, orientador e grupo de pesquisa.'],
+ ['Relatório e apresentação','Ao final, a estudante entrega relatório e apresenta o trabalho no evento de iniciação científica da instituição.','Estudante, orientador e avaliadores.']];
+function setF(k){document.querySelectorAll('.ps').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const f=FL[+k];
+  ['f_t','f_o','f_q'].forEach((id,i)=>document.getElementById(id).textContent=f[i]);}
+document.querySelectorAll('.ps').forEach(b=>b.onclick=()=>setF(b.dataset.k));setF('0');
+const FB=['Pelas regras do CNPq, quem orienta precisa ter o título de doutor.','Durante a bolsa, não pode haver vínculo empregatício: a ideia é que você se dedique às aulas e ao projeto.','Existe também o PIBIC-EM, para estudantes do ensino médio.','A estudante não concorre sozinha: o projeto é submetido por quem orienta.'];
+document.querySelectorAll('.qz').forEach((q,i)=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.v===q.dataset.c;q.classList.remove('ok','no');q.classList.add(ok?'ok':'no');
+  const fb=q.querySelector('.fb');fb.hidden=false;fb.innerHTML='<b>'+(ok?'Isso mesmo. ':'Não é bem assim. ')+'</b>'+FB[i];}));
+
+fit();
+const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0, !!m);
+}
+</script>
+</body></html>

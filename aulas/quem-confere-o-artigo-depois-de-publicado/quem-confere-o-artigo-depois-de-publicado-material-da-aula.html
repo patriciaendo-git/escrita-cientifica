@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divã acadêmico · Escrita Científica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#D11615;--ink:#282425;--muted:#6A6365;--line:#E6DEDE;--card:#F6F2F2;--font:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 160px}
+.slide.on{display:flex;flex-direction:column}
+.slide.on>*{flex:none}
+.slide.on::before,.slide.on::after{content:"";flex:1 1 0}
+.slide.on>h2{order:-2}
+.slide.on::before{order:-1}
+.slide.on>.prox{align-self:flex-start}
+.slide.cover.on{display:block}
+.slide.cover.on::before,.slide.cover.on::after{content:none}
+.nw{white-space:nowrap}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 48px;letter-spacing:-.01em;text-wrap:balance}
+h2 em,.cover h1 em{font-style:normal;color:var(--red)}
+p{margin:0}
+.big{font-size:40px;line-height:1.4}
+.mid{font-size:32px;line-height:1.45}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;color:var(--muted)}
+.foot .lg{display:flex;align-items:center;gap:14px}.foot .lg img.u{height:40px}.foot .lg img.d{height:40px}.foot .lg i{width:1px;height:34px;background:var(--line)}
+.foot .pg{margin-left:auto;font-weight:700;color:var(--ink)}
+/* capa */
+.cover{padding:96px 140px 0}
+.cover .logos{display:flex;align-items:center;gap:28px}.cover .logos img.u{height:96px}.cover .logos img.d{height:96px}.cover .logos i{width:2px;height:80px;background:var(--line)}
+.cover .selo{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.cover .num{margin-top:18px;font-size:34px;font-weight:600;color:var(--muted)}
+.cover h1{margin:10px 0 0;font-size:120px;line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.cover .apoio{margin-top:34px;font-size:36px;color:var(--muted);max-width:1300px}
+.cover .ver{margin-top:28px;font-size:22px;color:var(--muted)}
+.cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
+/* vídeo */
+.video{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
+.vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
+.vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vcard .tt{font-size:32px;font-weight:700;line-height:1.25}
+.vcard .dd{font-size:24px;color:var(--muted)}
+.vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
+.quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--red)}
+/* pressões */
+.falas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fala{border:2px solid var(--line);border-radius:22px;padding:52px 48px 44px;font-size:36px;line-height:1.4;position:relative}
+.fala::before{content:"“";position:absolute;top:-58px;left:36px;font-size:110px;line-height:1;color:var(--line);font-weight:800;background:#fff;padding:0 10px}
+.fala small{display:block;margin-top:18px;font-size:22px;color:var(--muted)}
+.virada{margin-top:56px;background:var(--card);color:var(--ink);border-left:8px solid var(--red);border-radius:16px;padding:40px 52px;font-size:40px;line-height:1.35;font-weight:600}
+.virada em{font-style:normal;color:var(--red)}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:330px}
+.nv{font:inherit;cursor:pointer;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 30px;text-align:left;transition:background .2s,color .2s}
+.nv b{font-size:38px;font-weight:800}.nv span{font-size:22px;color:var(--muted)}
+.nv:nth-child(1){height:42%}.nv:nth-child(2){height:68%}.nv:nth-child(3){height:100%}
+.nv[aria-pressed=true]{background:var(--red);color:#fff}.nv[aria-pressed=true] span{color:#fff;opacity:.9}
+.nv:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.base{height:6px;background:var(--ink);border-radius:3px}
+.nvtxt{margin-top:40px;min-height:170px;font-size:34px;line-height:1.45;border-left:6px solid var(--ink);padding-left:34px}
+.nvtxt b{color:var(--red)}
+.dica{font-size:22px;color:var(--muted);margin-top:14px}
+/* controles */
+#ctl{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{font:600 13px var(--font);color:#fff;background:rgba(40,36,37,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 11px;cursor:pointer}
+</style><style>
+.extremos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.ext{border-radius:22px;padding:44px 48px;background:var(--card);display:grid;gap:16px;align-content:start}
+.ext b{font-size:40px;font-weight:800}
+.ext p{font-size:32px;line-height:1.4;color:var(--muted)}
+.ext .ic{font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.dica3{display:flex;gap:28px;margin-top:20px}
+.dica3 span{font-size:110px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.tog{display:flex;gap:16px;margin-bottom:36px}
+.tog button{font:inherit;font-size:28px;font-weight:700;padding:18px 34px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.leit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.leit .col{border-left:6px solid var(--ink);padding-left:34px;display:grid;gap:14px;align-content:start}
+.leit .col h3{margin:0;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.leit .col p{font-size:34px;line-height:1.4}
+.leit .col.ensina{border-color:var(--red)}
+.prox{margin-top:60px;display:inline-flex;gap:18px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:16px 34px;font-size:28px}
+.prox b{color:var(--red)}
+</style>
+<style>
+.cover h1{font-size:112px;max-width:1640px}
+.abre{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:80px;align-items:center}
+.pcard{background:var(--card);border-radius:22px;padding:44px 48px;display:grid;gap:18px}
+.pcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.pcard .tt{font-size:32px;line-height:1.4;font-weight:600}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cd{background:var(--card);border-radius:20px;padding:36px 40px;display:grid;gap:14px;align-content:start}
+.cd.r{background:#fff;border:3px solid var(--red)}
+.cd .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}.cd.r .et{color:var(--red)}
+.cd b{font-size:36px;line-height:1.2}.cd p{font-size:26px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chips span{border:2px solid var(--line);border-radius:999px;padding:10px 24px;font-size:24px;font-weight:600}
+.funil{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:60px;align-items:center}
+.etapas{display:grid;gap:12px}
+.fe{font:inherit;cursor:pointer;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:14px 26px;display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center}
+.fe b{font-size:40px;font-weight:800;color:var(--ink)}
+.fe span{font-size:24px;line-height:1.3}
+.fe[aria-pressed=true]{border-color:var(--red);background:var(--card)}
+.fe[aria-pressed=true] b{color:var(--red)}
+.fe:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.nota{border-radius:20px;padding:38px 42px;display:grid;gap:16px;background:var(--ink);color:#fff;min-height:360px;align-content:center}
+.nota .et{font-size:20px;font-weight:700;letter-spacing:.12em;opacity:.75}
+.nota b{font-size:36px;line-height:1.2}
+.nota p{font-size:26px;line-height:1.45}
+.amostra{display:grid;grid-template-columns:520px minmax(0,1fr);gap:70px;align-items:center}
+.big{display:grid;gap:10px}
+.big .n{font-size:170px;font-weight:800;line-height:.95;color:var(--red);letter-spacing:-4px}
+.big p{font-size:28px;line-height:1.4}
+.big small{font-size:22px;color:var(--muted)}
+.barras{display:grid;gap:22px}
+.br{display:grid;grid-template-columns:200px minmax(0,1fr) 90px;gap:20px;align-items:center;font-size:27px}
+.br .tr{height:40px;background:var(--card);border-radius:10px;overflow:hidden}
+.br .tr i{display:block;height:100%;background:var(--ink);border-radius:10px}
+.br.r .tr i{background:var(--red)}
+.br em{font-style:normal;font-weight:800;text-align:right}
+.semente{display:grid;grid-template-columns:760px minmax(0,1fr);gap:60px;align-items:center}
+.cod{background:var(--ink);color:#fff;border-radius:20px;padding:36px 40px;font-family:ui-monospace,Menlo,monospace;font-size:26px;line-height:1.6}
+.cod .c{color:#B9AFB1}
+.cod .r{color:#FF6B6A}
+.gerar{display:flex;gap:16px;margin-top:26px}
+.gerar button{font:inherit;font-size:24px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:14px 26px;cursor:pointer}
+.gerar button.p{background:var(--red);border-color:var(--red);color:#fff}
+.gerar button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.saida{display:grid;gap:18px}
+.saida .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.nums span{background:var(--card);border-radius:12px;padding:14px 0;text-align:center;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.nums span.on{background:#fff;outline:3px solid var(--red)}
+.saida p{font-size:25px;line-height:1.4;color:var(--muted)}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.exc{border-radius:20px;padding:38px 42px;display:grid;gap:14px;align-content:start;background:var(--card)}
+.exc .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.exc b{font-size:36px;line-height:1.2}.exc p{font-size:26px;line-height:1.45}
+.ressalvas{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.ressalvas p{font-size:27px;line-height:1.4;border-left:6px solid var(--ink);padding-left:24px}
+.check{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:60px;align-items:center}
+.ck{display:grid;gap:12px}
+.ck button{font:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:14px 22px;display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:center;font-size:26px;line-height:1.3}
+.ck button i{font-style:normal;width:44px;height:44px;border-radius:10px;border:3px solid var(--line);display:grid;place-items:center;font-weight:800;color:#fff;font-size:26px}
+.ck button[aria-pressed=true]{border-color:var(--ink)}
+.ck button[aria-pressed=true] i{background:var(--red);border-color:var(--red)}
+.ck button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.placar{border-radius:20px;padding:40px 44px;display:grid;gap:14px;background:var(--card);align-content:center;min-height:330px}
+.placar .n{font-size:110px;font-weight:800;line-height:1;color:var(--red)}
+.placar b{font-size:34px;line-height:1.2}.placar p{font-size:25px;line-height:1.45;color:var(--muted)}
+.pergs{display:grid;gap:14px;counter-reset:q}
+.pergs p{counter-increment:q;font-size:32px;line-height:1.35;display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:baseline}
+.pergs p::before{content:counter(q,decimal-leading-zero);font-weight:800;color:var(--red);font-size:30px}
+.fonte2{font-size:20px;color:var(--muted);margin-top:24px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.gbox{display:grid;gap:14px;align-content:start}
+.gbox .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.gbox svg{width:100%;height:auto}
+.gfull svg{width:100%;height:auto}
+.leg2{display:flex;gap:36px;font-size:22px;color:var(--muted);align-items:center}
+.leg2 i{display:inline-block;vertical-align:middle;margin-right:10px}
+.conf{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:56px;align-items:center}
+.conf ul{margin:0;padding-left:30px;font-size:26px;line-height:1.45;display:grid;gap:12px}
+.selo2{justify-self:start;display:inline-block;font-size:20px;font-weight:700;letter-spacing:.12em;padding:8px 18px;border-radius:999px;background:var(--ink);color:#fff;margin-bottom:16px}
+.selo2.o{background:#fff;color:var(--ink);border:2px dashed var(--muted)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide cover" data-t="Capa">
+  <div class="logos"><img class="u" src="../../upe.png" alt="Universidade de Pernambuco (UPE)"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></div>
+  <p class="selo">ESCRITA CIENTÍFICA · PÓS-GRADUAÇÃO</p>
+  <p class="num">Divã acadêmico</p>
+  <h1>Quem confere o artigo <em>depois de publicado?</em></h1>
+  <p class="apoio">Auditorias com IA, números aleatórios no lugar de dados e o que isso ensina a quem escreve</p>
+  <p class="ver">Versão 3 · dezembro de 2026</p>
+  <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
+</section>
+<section class="slide" data-t="Pergunta de abertura">
+  <div class="video">
+    <div>
+      <p class="mid muted" style="margin-bottom:28px">Depois da revisão por pares, o artigo publicado parece pronto e conferido…</p>
+      <p class="quote">E se uma máquina abrir <em>os dados do seu artigo?</em></p>
+      <p class="mid muted" style="margin-top:34px">Se alguém baixasse hoje os dados do seu último artigo e refizesse a figura principal, chegaria ao mesmo resultado?</p>
+    </div>
+    <div class="vcard">
+      <span class="et">VÍDEO DA AULA</span>
+      <span class="tt">Assista ao vídeo da professora</span>
+      <span class="dd">Profa. Patricia Takako Endo<br><span class="nw">2 min 57 s</span></span>
+      <a class="vbtn" href="https://www.instagram.com/reel/DhjBkm2vHjv/" target="_blank" rel="noopener">Assistir ↗</a>
+    </div>
+  </div>
+</section>
+<section class="slide" data-t="Um novo tipo de leitor">
+  <h2>Um novo tipo de leitor: <em>a máquina que audita</em></h2>
+  <div class="tres">
+    <div class="cd rv"><span class="et">O QUE É</span><b>Science Audit</b><p>Um site que lista artigos publicados que foram questionados publicamente nos últimos 30 dias.</p></div>
+    <div class="cd rv"><span class="et">DE ONDE VÊM AS DÚVIDAS</span><b>Pessoas e IA</b><p>Discussões no X e no PubPeer, relatórios de texto sobreposto e verificações públicas feitas com IA, como as do Blacklight.</p></div>
+    <div class="cd r rv"><span class="et">O PRÓPRIO SITE AVISA</span><b>Questionado não é errado</b><p>Estar na lista não indica fraude nem desonestidade: uma dúvida não é a constatação de um erro.</p></div>
+  </div>
+  <div class="chips rv"><span>Valores repetidos</span><span>Imagens parecidas</span><span>Gerador de números aleatórios</span><span>Estatística</span><span>Texto copiado</span></div>
+</section>
+<section class="slide" data-t="O que foi questionado">
+  <h2>O que foi questionado <em>nos últimos 30 dias</em></h2>
+  <div class="g2">
+    <div class="gbox rv"><span class="et">TIPO DE PROBLEMA · UM ARTIGO PODE TER MAIS DE UM</span><svg viewBox="0 0 820 348" width="820" height="348" role="img" style="font-family:Poppins,sans-serif"><g><title>Valores repetidos: 39% · 5.610</title><rect x="0" y="0" width="820" height="56" fill="transparent"/><text x="264" y="37.0" text-anchor="end" font-size="24" fill="#282425">Valores repetidos</text><rect x="280" y="12" width="390" height="32" rx="4" fill="#F6F2F2"/><rect x="280" y="12" width="390.0" height="32" rx="4" fill="#282425"/><text x="684" y="37.0" font-size="22" font-weight="700" fill="#282425">39% · 5.610</text></g><g><title>Imagens parecidas: 37% · 5.374</title><rect x="0" y="58" width="820" height="56" fill="transparent"/><text x="264" y="95.0" text-anchor="end" font-size="24" fill="#282425">Imagens parecidas</text><rect x="280" y="70" width="390" height="32" rx="4" fill="#F6F2F2"/><rect x="280" y="70" width="373.6" height="32" rx="4" fill="#282425"/><text x="684" y="95.0" font-size="22" font-weight="700" fill="#282425">37% · 5.374</text></g><g><title>Gerador aleatório: 6% · 830</title><rect x="0" y="116" width="820" height="56" fill="transparent"/><text x="264" y="153.0" text-anchor="end" font-size="24" fill="#282425">Gerador aleatório</text><rect x="280" y="128" width="390" height="32" rx="4" fill="#F6F2F2"/><rect x="280" y="128" width="57.7" height="32" rx="4" fill="#D11615"/><text x="684" y="153.0" font-size="22" font-weight="700" fill="#282425">6% · 830</text></g><g><title>Estatística: 4% · 641</title><rect x="0" y="174" width="820" height="56" fill="transparent"/><text x="264" y="211.0" text-anchor="end" font-size="24" fill="#282425">Estatística</text><rect x="280" y="186" width="390" height="32" rx="4" fill="#F6F2F2"/><rect x="280" y="186" width="44.6" height="32" rx="4" fill="#282425"/><text x="684" y="211.0" font-size="22" font-weight="700" fill="#282425">4% · 641</text></g><g><title>Texto copiado: 4% · 600</title><rect x="0" y="232" width="820" height="56" fill="transparent"/><text x="264" y="269.0" text-anchor="end" font-size="24" fill="#282425">Texto copiado</text><rect x="280" y="244" width="390" height="32" rx="4" fill="#F6F2F2"/><rect x="280" y="244" width="41.7" height="32" rx="4" fill="#282425"/><text x="684" y="269.0" font-size="22" font-weight="700" fill="#282425">4% · 600</text></g><g><title>Outros: 11% · 1.637</title><rect x="0" y="290" width="820" height="56" fill="transparent"/><text x="264" y="327.0" text-anchor="end" font-size="24" fill="#282425">Outros</text><rect x="280" y="302" width="390" height="32" rx="4" fill="#F6F2F2"/><rect x="280" y="302" width="113.8" height="32" rx="4" fill="#282425"/><text x="684" y="327.0" font-size="22" font-weight="700" fill="#282425">11% · 1.637</text></g></svg></div>
+    <div class="gbox rv"><span class="et">ÁREA DO ARTIGO</span><svg viewBox="0 0 820 400" width="820" height="400" role="img" style="font-family:Poppins,sans-serif"><g><title>Medicina: 37% · 5.428</title><rect x="0" y="0" width="820" height="48" fill="transparent"/><text x="284" y="33.0" text-anchor="end" font-size="24" fill="#282425">Medicina</text><rect x="300" y="12" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="12" width="370.0" height="24" rx="4" fill="#282425"/><text x="684" y="33.0" font-size="22" font-weight="700" fill="#282425">37% · 5.428</text></g><g><title>Biologia: 24% · 3.512</title><rect x="0" y="50" width="820" height="48" fill="transparent"/><text x="284" y="83.0" text-anchor="end" font-size="24" fill="#282425">Biologia</text><rect x="300" y="62" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="62" width="239.4" height="24" rx="4" fill="#282425"/><text x="684" y="83.0" font-size="22" font-weight="700" fill="#282425">24% · 3.512</text></g><g><title>Neurociência: 6% · 919</title><rect x="0" y="100" width="820" height="48" fill="transparent"/><text x="284" y="133.0" text-anchor="end" font-size="24" fill="#282425">Neurociência</text><rect x="300" y="112" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="112" width="62.6" height="24" rx="4" fill="#282425"/><text x="684" y="133.0" font-size="22" font-weight="700" fill="#282425">6% · 919</text></g><g><title>Engenharias: 4% · 602</title><rect x="0" y="150" width="820" height="48" fill="transparent"/><text x="284" y="183.0" text-anchor="end" font-size="24" fill="#282425">Engenharias</text><rect x="300" y="162" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="162" width="41.0" height="24" rx="4" fill="#282425"/><text x="684" y="183.0" font-size="22" font-weight="700" fill="#282425">4% · 602</text></g><g><title>Física e Astronomia: 4% · 552</title><rect x="0" y="200" width="820" height="48" fill="transparent"/><text x="284" y="233.0" text-anchor="end" font-size="24" fill="#282425">Física e Astronomia</text><rect x="300" y="212" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="212" width="37.6" height="24" rx="4" fill="#282425"/><text x="684" y="233.0" font-size="22" font-weight="700" fill="#282425">4% · 552</text></g><g><title>Imunologia: 4% · 538</title><rect x="0" y="250" width="820" height="48" fill="transparent"/><text x="284" y="283.0" text-anchor="end" font-size="24" fill="#282425">Imunologia</text><rect x="300" y="262" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="262" width="36.7" height="24" rx="4" fill="#282425"/><text x="684" y="283.0" font-size="22" font-weight="700" fill="#282425">4% · 538</text></g><g><title>Ciências agrárias: 3% · 481</title><rect x="0" y="300" width="820" height="48" fill="transparent"/><text x="284" y="333.0" text-anchor="end" font-size="24" fill="#282425">Ciências agrárias</text><rect x="300" y="312" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="312" width="32.8" height="24" rx="4" fill="#282425"/><text x="684" y="333.0" font-size="22" font-weight="700" fill="#282425">3% · 481</text></g><g><title>Outras áreas: 18% · 2.523</title><rect x="0" y="350" width="820" height="48" fill="transparent"/><text x="284" y="383.0" text-anchor="end" font-size="24" fill="#282425">Outras áreas</text><rect x="300" y="362" width="370" height="24" rx="4" fill="#F6F2F2"/><rect x="300" y="362" width="172.0" height="24" rx="4" fill="#282425"/><text x="684" y="383.0" font-size="22" font-weight="700" fill="#282425">18% · 2.523</text></g></svg></div>
+  </div>
+  <p class="fonte2">Dados de 14.555 artigos questionados. Redesenhado a partir de Science Audit (scienceaudit.ai), consultado em 29 de dezembro de 2026.</p>
+</section>
+<section class="slide" data-t="Do sinal à confirmação">
+  <h2>Do sinal da IA <em>à confirmação da autora</em></h2>
+  <div class="funil">
+    <div class="etapas" role="group" aria-label="Etapas da triagem">
+      <button class="fe" data-k="0" aria-pressed="true"><b>177.930</b><span>artigos consultados por sistemas de IA</span></button>
+      <button class="fe" data-k="1" aria-pressed="false"><b>~46.000</b><span>com os arquivos de dados verificados</span></button>
+      <button class="fe" data-k="2" aria-pressed="false"><b>≥ 5.200</b><span>com a inconsistência reproduzida por uma segunda IA</span></button>
+      <button class="fe" data-k="3" aria-pressed="false"><b>577</b><span>autores avisados por e-mail privado</span></button>
+      <button class="fe" data-k="4" aria-pressed="false"><b>89</b><span>autores que confirmaram um erro</span></button>
+    </div>
+    <div class="nota"><span class="et" id="n_et"></span><b id="n_b"></b><p id="n_p"></p></div>
+  </div>
+  <p class="fonte2">Triagem do Science Audit desde 15 de dezembro de 2026. Os totais não são uma taxa: as rodadas escolheram artigos de formas diferentes.</p>
+</section>
+<section class="slide" data-t="Contagem diária">
+  <h2>Os questionamentos <em>chegam em lotes</em></h2>
+  <div class="gfull rv"><svg viewBox="0 0 1780 430" width="1780" height="430" role="img" style="font-family:Poppins,sans-serif"><line x1="90" x2="1780" y1="285.5" y2="285.5" stroke="#E6DEDE" stroke-dasharray="4 6"/><text x="78" y="292.5" text-anchor="end" font-size="20" fill="#6A6365">10</text><line x1="90" x2="1780" y1="197.0" y2="197.0" stroke="#E6DEDE" stroke-dasharray="4 6"/><text x="78" y="204.0" text-anchor="end" font-size="20" fill="#6A6365">100</text><line x1="90" x2="1780" y1="108.5" y2="108.5" stroke="#E6DEDE" stroke-dasharray="4 6"/><text x="78" y="115.5" text-anchor="end" font-size="20" fill="#6A6365">1.000</text><line x1="90" x2="1780" y1="20.0" y2="20.0" stroke="#E6DEDE" stroke-dasharray="4 6"/><text x="78" y="27.0" text-anchor="end" font-size="20" fill="#6A6365">10.000</text><line x1="90" x2="1780" y1="374" y2="374" stroke="#6A6365"/><g><title>29/11: 9 artigos</title><rect x="94.0" y="20" width="56.4" height="354" fill="transparent"/><rect x="94.0" y="289.5" width="52.4" height="84.5" rx="4" fill="#282425"/></g><text x="120.2" y="406" text-anchor="middle" font-size="19" fill="#6A6365">29/11</text><g><title>30/11: 16 artigos</title><rect x="154.4" y="20" width="56.4" height="354" fill="transparent"/><rect x="154.4" y="267.4" width="52.4" height="106.6" rx="4" fill="#282425"/></g><g><title>1/12: 8 artigos</title><rect x="214.7" y="20" width="56.4" height="354" fill="transparent"/><rect x="214.7" y="294.1" width="52.4" height="79.9" rx="4" fill="#282425"/></g><g><title>2/12: 2 artigos</title><rect x="275.1" y="20" width="56.4" height="354" fill="transparent"/><rect x="275.1" y="347.4" width="52.4" height="26.6" rx="4" fill="#282425"/></g><text x="301.2" y="406" text-anchor="middle" font-size="19" fill="#6A6365">2/12</text><g><title>3/12: 7 artigos</title><rect x="335.4" y="20" width="56.4" height="354" fill="transparent"/><rect x="335.4" y="299.2" width="52.4" height="74.8" rx="4" fill="#282425"/></g><g><title>4/12: 5 artigos</title><rect x="395.8" y="20" width="56.4" height="354" fill="transparent"/><rect x="395.8" y="312.1" width="52.4" height="61.9" rx="4" fill="#282425"/></g><g><title>5/12: 3 artigos</title><rect x="456.1" y="20" width="56.4" height="354" fill="transparent"/><rect x="456.1" y="331.8" width="52.4" height="42.2" rx="4" fill="#282425"/></g><text x="482.3" y="406" text-anchor="middle" font-size="19" fill="#6A6365">5/12</text><g><title>6/12: 6 artigos</title><rect x="516.5" y="20" width="56.4" height="354" fill="transparent"/><rect x="516.5" y="305.1" width="52.4" height="68.9" rx="4" fill="#282425"/></g><g><title>7/12: 8.903 artigos</title><rect x="576.9" y="20" width="56.4" height="354" fill="transparent"/><rect x="576.9" y="24.5" width="52.4" height="349.5" rx="4" fill="#D11615"/></g><text x="603.0" y="406" text-anchor="middle" font-size="19" fill="#6A6365">7/12</text><g><title>8/12: 19 artigos</title><rect x="637.2" y="20" width="56.4" height="354" fill="transparent"/><rect x="637.2" y="260.8" width="52.4" height="113.2" rx="4" fill="#282425"/></g><text x="663.4" y="406" text-anchor="middle" font-size="19" fill="#6A6365">8/12</text><g><title>9/12: 16 artigos</title><rect x="697.6" y="20" width="56.4" height="354" fill="transparent"/><rect x="697.6" y="267.4" width="52.4" height="106.6" rx="4" fill="#282425"/></g><g><title>10/12: 485 artigos</title><rect x="757.9" y="20" width="56.4" height="354" fill="transparent"/><rect x="757.9" y="136.3" width="52.4" height="237.7" rx="4" fill="#282425"/></g><g><title>11/12: 12 artigos</title><rect x="818.3" y="20" width="56.4" height="354" fill="transparent"/><rect x="818.3" y="278.5" width="52.4" height="95.5" rx="4" fill="#282425"/></g><text x="844.5" y="406" text-anchor="middle" font-size="19" fill="#6A6365">11/12</text><g><title>12/12: 15 artigos</title><rect x="878.6" y="20" width="56.4" height="354" fill="transparent"/><rect x="878.6" y="269.9" width="52.4" height="104.1" rx="4" fill="#282425"/></g><g><title>13/12: 211 artigos</title><rect x="939.0" y="20" width="56.4" height="354" fill="transparent"/><rect x="939.0" y="168.3" width="52.4" height="205.7" rx="4" fill="#282425"/></g><g><title>14/12: 1.154 artigos</title><rect x="999.4" y="20" width="56.4" height="354" fill="transparent"/><rect x="999.4" y="103.0" width="52.4" height="271.0" rx="4" fill="#282425"/></g><text x="1025.5" y="406" text-anchor="middle" font-size="19" fill="#6A6365">14/12</text><g><title>15/12: 149 artigos</title><rect x="1059.7" y="20" width="56.4" height="354" fill="transparent"/><rect x="1059.7" y="181.7" width="52.4" height="192.3" rx="4" fill="#282425"/></g><g><title>16/12: 983 artigos</title><rect x="1120.1" y="20" width="56.4" height="354" fill="transparent"/><rect x="1120.1" y="109.2" width="52.4" height="264.8" rx="4" fill="#282425"/></g><g><title>17/12: 492 artigos</title><rect x="1180.4" y="20" width="56.4" height="354" fill="transparent"/><rect x="1180.4" y="135.8" width="52.4" height="238.2" rx="4" fill="#282425"/></g><text x="1206.6" y="406" text-anchor="middle" font-size="19" fill="#6A6365">17/12</text><g><title>18/12: 668 artigos</title><rect x="1240.8" y="20" width="56.4" height="354" fill="transparent"/><rect x="1240.8" y="124.0" width="52.4" height="250.0" rx="4" fill="#282425"/></g><g><title>19/12: 278 artigos</title><rect x="1301.1" y="20" width="56.4" height="354" fill="transparent"/><rect x="1301.1" y="157.7" width="52.4" height="216.3" rx="4" fill="#282425"/></g><g><title>20/12: 362 artigos</title><rect x="1361.5" y="20" width="56.4" height="354" fill="transparent"/><rect x="1361.5" y="147.6" width="52.4" height="226.4" rx="4" fill="#282425"/></g><text x="1387.7" y="406" text-anchor="middle" font-size="19" fill="#6A6365">20/12</text><g><title>21/12: 74 artigos</title><rect x="1421.9" y="20" width="56.4" height="354" fill="transparent"/><rect x="1421.9" y="208.6" width="52.4" height="165.4" rx="4" fill="#282425"/></g><g><title>22/12: 15 artigos</title><rect x="1482.2" y="20" width="56.4" height="354" fill="transparent"/><rect x="1482.2" y="269.9" width="52.4" height="104.1" rx="4" fill="#282425"/></g><g><title>23/12: 43 artigos</title><rect x="1542.6" y="20" width="56.4" height="354" fill="transparent"/><rect x="1542.6" y="229.4" width="52.4" height="144.6" rx="4" fill="#282425"/></g><text x="1568.7" y="406" text-anchor="middle" font-size="19" fill="#6A6365">23/12</text><g><title>24/12: 101 artigos</title><rect x="1602.9" y="20" width="56.4" height="354" fill="transparent"/><rect x="1602.9" y="196.6" width="52.4" height="177.4" rx="4" fill="#282425"/></g><g><title>25/12: 366 artigos</title><rect x="1663.3" y="20" width="56.4" height="354" fill="transparent"/><rect x="1663.3" y="147.1" width="52.4" height="226.9" rx="4" fill="#282425"/></g><g><title>26/12: 153 artigos</title><rect x="1723.6" y="20" width="56.4" height="354" fill="transparent"/><rect x="1723.6" y="180.7" width="52.4" height="193.3" rx="4" fill="#282425"/></g><text x="1749.8" y="406" text-anchor="middle" font-size="19" fill="#6A6365">26/12</text><text x="639.0" y="44.5" font-size="24" font-weight="700" fill="#282425">8.903 em 7/12</text></svg></div>
+  <p class="virada rv">Num único dia, 7 de dezembro, entraram 8.903 artigos. <em>Por isso o total de questionados não é uma taxa de artigos com problema.</em></p>
+  <p class="fonte2">Artigos questionados por dia (29/11 a 26/12/2026), escala logarítmica. Redesenhado a partir de Science Audit, consultado em 29/12/2026.</p>
+</section>
+<section class="slide" data-t="A amostra aleatória">
+  <h2>Numa amostra aleatória, <em>quantos não fecham?</em></h2>
+  <div class="amostra">
+    <div class="big rv"><span class="n">14%</span><p>dos 1.458 artigos com dados legíveis tiveram pelo menos uma inconsistência reproduzida por uma segunda IA.</p><small>204 artigos · intervalo de 95%: 12,3% a 15,9%</small></div>
+    <div class="barras rv">
+      <div class="br r"><span>Graves</span><div class="tr"><i style="width:44%"></i></div><em>67</em></div>
+      <div class="br"><span>Moderadas</span><div class="tr"><i style="width:56%"></i></div><em>85</em></div>
+      <div class="br"><span>Leves</span><div class="tr"><i style="width:34%"></i></div><em>52</em></div>
+    </div>
+  </div>
+  <p class="virada rv">E um dado que diz respeito a quem escreve: <em>só 39% dos artigos sorteados tinham arquivo de dados anexado.</em></p>
+  <p class="fonte2">Science Audit: artigos sorteados de 48 revistas (2018–2026), em 17 e 18 de dezembro de 2026. Sinais de IA, ainda sem confirmação humana.</p>
+</section>
+<section class="slide" data-t="Números aleatórios como dados">
+  <h2>Números aleatórios <em>apresentados como dados</em></h2>
+  <div class="tres">
+    <div class="cd rv"><span class="et">O QUE ACHARAM</span><b>500 artigos</b><p>Números apresentados como medidas coincidem com a saída de geradores de números aleatórios, sem menção a simulação.</p></div>
+    <div class="cd rv"><span class="et">COMO PROCURARAM</span><b>Mais de 1 milhão</b><p>Dados-fonte de artigos comparados com sequências que geradores comuns produzem a partir de sementes comuns.</p></div>
+    <div class="cd r rv"><span class="et">QUANTO É RARO POR ACASO</span><b>Cerca de 1 em 10<sup>200</sup></b><p>É a chance estimada de uma sequência dessas coincidir sem ter saído do gerador.</p></div>
+  </div>
+  <p class="fonte2">Blacklight, "Hundreds of papers report randomly generated numbers as data", 10 de dezembro de 2026, atualizado até 18 de dezembro.</p>
+</section>
+<section class="slide" data-t="A semente 42">
+  <h2>Por que dá para descobrir: <em>a semente</em></h2>
+  <div class="semente">
+    <div>
+      <div class="cod"><span class="c"># a mesma semente gera sempre a mesma sequência</span><br>import numpy as np<br>np.random.seed(<span class="r">42</span>)<br>vo2 = 3.58 + 0.25 * np.random.randn(15)</div>
+      <div class="gerar"><button class="p" id="g_run">Gerar</button><button id="g_again">Gerar de novo</button></div>
+    </div>
+    <div class="saida">
+      <span class="et" id="g_et">SAÍDA DO GERADOR</span>
+      <div class="nums" id="g_nums"><span>3,70</span><span>3,55</span><span>3,74</span><span>3,96</span><span>3,52</span><span>3,52</span><span>3,97</span><span>3,77</span><span>3,46</span><span>3,72</span><span>3,46</span><span>3,46</span><span>3,64</span><span>3,10</span><span>3,15</span></div>
+      <p id="g_p">Clique em Gerar.</p>
+    </div>
+  </div>
+</section>
+<section class="slide" data-t="Conferimos o PLOS ONE">
+  <h2>Conferimos: <em>o exemplo do PLOS ONE</em></h2>
+  <div class="conf">
+    <div class="gbox rv"><svg viewBox="0 0 1000 520" width="1000" height="520" role="img" style="font-family:Poppins,sans-serif"><line x1="90" x2="970" y1="371.8" y2="371.8" stroke="#E6DEDE"/><text x="78" y="378.8" text-anchor="end" font-size="20" fill="#6A6365">3,2</text><line x1="90" x2="970" y1="293.6" y2="293.6" stroke="#E6DEDE"/><text x="78" y="300.6" text-anchor="end" font-size="20" fill="#6A6365">3,4</text><line x1="90" x2="970" y1="215.5" y2="215.5" stroke="#E6DEDE"/><text x="78" y="222.5" text-anchor="end" font-size="20" fill="#6A6365">3,6</text><line x1="90" x2="970" y1="137.3" y2="137.3" stroke="#E6DEDE"/><text x="78" y="144.3" text-anchor="end" font-size="20" fill="#6A6365">3,8</text><line x1="90" x2="970" y1="59.1" y2="59.1" stroke="#E6DEDE"/><text x="78" y="66.1" text-anchor="end" font-size="20" fill="#6A6365">4,0</text><text x="90.0" y="486" text-anchor="middle" font-size="20" fill="#6A6365">1</text><text x="215.7" y="486" text-anchor="middle" font-size="20" fill="#6A6365">3</text><text x="341.4" y="486" text-anchor="middle" font-size="20" fill="#6A6365">5</text><text x="467.1" y="486" text-anchor="middle" font-size="20" fill="#6A6365">7</text><text x="592.9" y="486" text-anchor="middle" font-size="20" fill="#6A6365">9</text><text x="718.6" y="486" text-anchor="middle" font-size="20" fill="#6A6365">11</text><text x="844.3" y="486" text-anchor="middle" font-size="20" fill="#6A6365">13</text><text x="970.0" y="486" text-anchor="middle" font-size="20" fill="#6A6365">15</text><text x="530.0" y="516" text-anchor="middle" font-size="20" fill="#6A6365">Atleta</text><polyline fill="none" stroke="#282425" stroke-width="2" points="90.0,174.7 152.9,236.8 215.7,160.0 278.6,74.4 341.4,246.2 404.3,246.2 467.1,68.9 530.0,148.3 592.9,269.2 655.7,170.2 718.6,268.6 781.4,268.8 844.3,199.6 907.1,410.3 970.0,391.8"/><g><title>Atleta 1 · arquivo do artigo: 3.704179 · gerador: 3.704179</title><circle cx="90.0" cy="174.7" r="18" fill="transparent"/><circle cx="90.0" cy="174.7" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 2 · arquivo do artigo: 3.545434 · gerador: 3.545434</title><circle cx="152.9" cy="236.8" r="18" fill="transparent"/><circle cx="152.9" cy="236.8" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 3 · arquivo do artigo: 3.741922 · gerador: 3.741922</title><circle cx="215.7" cy="160.0" r="18" fill="transparent"/><circle cx="215.7" cy="160.0" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 4 · arquivo do artigo: 3.960757 · gerador: 3.960757</title><circle cx="278.6" cy="74.4" r="18" fill="transparent"/><circle cx="278.6" cy="74.4" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 5 · arquivo do artigo: 3.521462 · gerador: 3.521462</title><circle cx="341.4" cy="246.2" r="18" fill="transparent"/><circle cx="341.4" cy="246.2" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 6 · arquivo do artigo: 3.521466 · gerador: 3.521466</title><circle cx="404.3" cy="246.2" r="18" fill="transparent"/><circle cx="404.3" cy="246.2" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 7 · arquivo do artigo: 3.974803 · gerador: 3.974803</title><circle cx="467.1" cy="68.9" r="18" fill="transparent"/><circle cx="467.1" cy="68.9" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 8 · arquivo do artigo: 3.771859 · gerador: 3.771859</title><circle cx="530.0" cy="148.3" r="18" fill="transparent"/><circle cx="530.0" cy="148.3" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 9 · arquivo do artigo: 3.462631 · gerador: 3.462631</title><circle cx="592.9" cy="269.2" r="18" fill="transparent"/><circle cx="592.9" cy="269.2" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 10 · arquivo do artigo: 3.715640 · gerador: 3.715640</title><circle cx="655.7" cy="170.2" r="18" fill="transparent"/><circle cx="655.7" cy="170.2" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 11 · arquivo do artigo: 3.464146 · gerador: 3.464146</title><circle cx="718.6" cy="268.6" r="18" fill="transparent"/><circle cx="718.6" cy="268.6" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 12 · arquivo do artigo: 3.463568 · gerador: 3.463568</title><circle cx="781.4" cy="268.8" r="18" fill="transparent"/><circle cx="781.4" cy="268.8" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 13 · arquivo do artigo: 3.640491 · gerador: 3.640491</title><circle cx="844.3" cy="199.6" r="18" fill="transparent"/><circle cx="844.3" cy="199.6" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 14 · arquivo do artigo: 3.101680 · gerador: 3.101680</title><circle cx="907.1" cy="410.3" r="18" fill="transparent"/><circle cx="907.1" cy="410.3" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g><g><title>Atleta 15 · arquivo do artigo: 3.148771 · gerador: 3.148771</title><circle cx="970.0" cy="391.8" r="18" fill="transparent"/><circle cx="970.0" cy="391.8" r="9" fill="#fff" stroke="#D11615" stroke-width="3"/></g></svg>
+      <div class="leg2"><span><i style="width:22px;height:22px;border-radius:50%;border:3px solid #D11615;background:#fff"></i>VO<sub>2</sub> no arquivo de dados do artigo (L/min)</span><span><i style="width:34px;height:3px;background:#282425"></i>Saída do gerador, semente 42</span></div>
+    </div>
+    <div class="rv"><span class="selo2">CONFERIDO</span><ul>
+      <li>Shahidi (2026), PLOS ONE: corredores de meio-fundo, teste de 3.000 m, 15 atletas.</li>
+      <li>Baixamos o arquivo de dados do próprio autor (Zenodo) e rodamos o gerador: os 15 valores de VO<sub>2</sub> são iguais até a 12ª casa decimal.</li>
+      <li>A média do arquivo, 3,58 ± 0,25 L/min, repete os parâmetros da expressão.</li>
+      <li>A página do artigo não menciona simulação nem traz correção.</li></ul></div>
+  </div>
+  <p class="fonte2">Dados: Shahidi, S. H. Zenodo, 2025, doi:10.5281/zenodo.17702665 (CC BY 4.0). Conferência feita com NumPy 2.5.3 em 29/12/2026.</p>
+</section>
+<section class="slide" data-t="E o da Nature">
+  <h2>E o exemplo da Nature: <em>o que deu para conferir</em></h2>
+  <div class="ex2">
+    <div class="exc rv"><span class="selo2">CONFERIDO</span><b>O artigo e a figura</b><p>Hoijman et al. (2021), Nature 590, 618–623. A Fig. 2h é um histograma de ângulos de direção do movimento de células apoptóticas. A página não traz correção nem nota.</p></div>
+    <div class="exc rv"><span class="selo2 o">NÃO CONFERIDO</span><b>A coincidência com o MATLAB</b><p>Não conseguimos abrir os dados-fonte nem rodar o gerador do MATLAB. A coincidência dos ângulos com a saída do gerador é a relatada pelo Blacklight.</p></div>
+  </div>
+  <p class="virada rv">Um detalhe para olhar com calma: <em>a legenda fala em 87 mudanças de direção; o Blacklight conta 78 valores nos dados-fonte.</em></p>
+</section>
+<section class="slide" data-t="O que eles não afirmam">
+  <h2>O que as próprias fontes <em>não afirmam</em></h2>
+  <div class="ressalvas">
+    <p class="rv">Não sabem como os números entraram: podem ser dados provisórios não substituídos ou simulações sem descrição.</p>
+    <p class="rv">A busca cobre só alguns geradores comuns e sementes fixas.</p>
+    <p class="rv">Revistas que exigem dados-fonte acessíveis aparecem mais, o que pode distorcer a contagem.</p>
+    <p class="rv">A ideia de que o problema dobrou no último ano por causa da IA é uma suposição, não um resultado.</p>
+    <p class="rv">No Science Audit, muitos sinais vêm de IA e ainda não foram confirmados por pessoas.</p>
+    <p class="rv">Os dois relatam o que está nos dados; nenhum diz por que a inconsistência surgiu.</p>
+  </div>
+</section>
+<section class="slide" data-t="O que isso ensina a quem escreve">
+  <h2>O que isso ensina <em>a quem escreve</em></h2>
+  <div class="check">
+    <div class="ck" id="ck">
+      <button aria-pressed="false"><i>✓</i>Anexo os dados-fonte de cada figura e tabela.</button>
+      <button aria-pressed="false"><i>✓</i>Descrevo toda simulação: gerador, semente e parâmetros.</button>
+      <button aria-pressed="false"><i>✓</i>Nunca deixo dados de exemplo numa figura; quando uso, marco e troco.</button>
+      <button aria-pressed="false"><i>✓</i>Refaço as figuras a partir dos dados antes de submeter.</button>
+      <button aria-pressed="false"><i>✓</i>Guardo os scripts versionados, junto com os dados.</button>
+      <button aria-pressed="false"><i>✓</i>Se alguém questionar, respondo e corrijo.</button>
+    </div>
+    <div class="placar"><span class="n" id="c_n">0/6</span><b id="c_b"></b><p id="c_p"></p></div>
+  </div>
+</section>
+<section class="slide" data-t="Perguntas para conversar">
+  <h2>Perguntas <em>para conversar</em></h2>
+  <div class="pergs">
+    <p class="rv">Uma lista pública de artigos questionados ajuda a ciência ou expõe autores antes da hora?</p>
+    <p class="rv">Por que só 39% dos artigos sorteados tinham arquivo de dados? O que impede você de anexar os seus?</p>
+    <p class="rv">Quem deve confirmar um sinal levantado por IA antes de ele virar acusação?</p>
+    <p class="rv">Corrigir um artigo publicado é motivo de vergonha ou parte normal da ciência?</p>
+  </div>
+</section>
+<footer class="foot" id="foot" hidden><span class="lg"><img class="u" src="../../upe.png" alt="UPE"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></span><span>Escrita Científica · Divã acadêmico · Quem confere o artigo depois de publicado?</span><span class="pg" id="pg"></span></footer>
+</div></div>
+<div id="ctl"><button id="bPrev" aria-label="Slide anterior">←</button><button id="bNext" aria-label="Próximo slide">→</button><button id="bFs">Tela cheia (F)</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')], foot=document.getElementById('foot'), pg=document.getElementById('pg');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n,fromEnd){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.rv').forEach(r=>r.classList.toggle('show',!!fromEnd));
+  foot.hidden=i===0; pg.textContent=(i+1)+' / '+slides.length;
+  if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){const r=slides[i].querySelector('.rv:not(.show)'); if(r) r.classList.add('show'); else if(i<slides.length-1) show(i+1);}
+function prev(){const s=[...slides[i].querySelectorAll('.rv.show')]; if(s.length) s[s.length-1].classList.remove('show'); else if(i>0) show(i-1,true);}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F') fs();
+});
+document.getElementById('bNext').onclick=next; document.getElementById('bPrev').onclick=prev; document.getElementById('bFs').onclick=fs;
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/); if(m && +m[1]-1!==i) show(+m[1]-1,true);});
+
+const FN=[
+ ['TRIAGEM','Muitos artigos, pouca checagem','Sistemas de IA consultaram quase 178 mil artigos publicados. Consultar não é encontrar problema.'],
+ ['ARQUIVOS DE DADOS','Só onde há dados para abrir','Entre 45.618 e 48.311 artigos tinham arquivos de dados que puderam ser verificados.'],
+ ['SEGUNDA CHECAGEM','Outra IA baixou o arquivo e refez a conta','É um piso: 211 sinais ainda esperavam a segunda checagem. Ainda não há confirmação humana.'],
+ ['CONTATO','Primeiro, uma mensagem privada','Antes de qualquer exposição, as autoras e os autores receberam um e-mail. 183 responderam.'],
+ ['CONFIRMAÇÃO','Erro nos dados, na figura ou na legenda','89 autores confirmaram um erro. É o que eles mesmos afirmaram, e várias correções ainda estavam em andamento.']];
+function setF(k){document.querySelectorAll('.fe').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const f=FN[+k];
+  document.getElementById('n_et').textContent=f[0];document.getElementById('n_b').textContent=f[1];document.getElementById('n_p').textContent=f[2];}
+document.querySelectorAll('.fe').forEach(b=>b.onclick=()=>setF(b.dataset.k));setF('0');
+const gns=[...document.querySelectorAll('#g_nums span')];let runs=0;
+function gHide(){gns.forEach(s=>{s.style.visibility='hidden';s.classList.remove('on');});}
+function gShow(){gHide();runs++;gns.forEach((s,i)=>setTimeout(()=>{s.style.visibility='visible';if(runs>1)s.classList.add('on');},i*70));
+  document.getElementById('g_et').textContent=runs>1?'SAÍDA DO GERADOR · EXECUÇÃO '+runs:'SAÍDA DO GERADOR';
+  document.getElementById('g_p').textContent=runs>1?'Os mesmos 15 números, na mesma ordem. Com a semente fixa, a sequência é sempre igual: é isso que permite reconhecê-la num artigo.':'Valores que o NumPy produz com essa semente. Agora clique em Gerar de novo.';}
+gHide();document.getElementById('g_run').onclick=()=>{runs=0;gShow();};document.getElementById('g_again').onclick=gShow;
+const cks=[...document.querySelectorAll('#ck button')];
+function ck(){const n=cks.filter(b=>b.getAttribute('aria-pressed')==='true').length;document.getElementById('c_n').textContent=n+'/6';
+  document.getElementById('c_b').textContent=n===6?'Seu artigo está pronto para ser auditado.':n>=3?'Bom caminho. O que falta?':'Marque o que você já faz.';
+  document.getElementById('c_p').textContent=n===6?'Qualquer pessoa, ou máquina, consegue refazer o que você publicou.':'Cada item torna o artigo mais fácil de conferir, por pessoas ou por máquinas.';}
+cks.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');ck();});ck();
+
+fit();
+const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0, !!m);
+}
+</script>
+</body></html>

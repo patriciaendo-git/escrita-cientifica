@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 15 · Escrita Científica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#D11615;--ink:#282425;--muted:#6A6365;--line:#E6DEDE;--card:#F6F2F2;--font:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#1a1718;overflow:hidden;font-family:var(--font)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:#fff;color:var(--ink)}
+.slide{position:absolute;inset:0;display:none;padding:110px 140px 160px}
+.slide.on{display:flex;flex-direction:column}
+.slide.on>*{flex:none}
+.slide.on::before,.slide.on::after{content:"";flex:1 1 0}
+.slide.on>h2{order:-2}
+.slide.on::before{order:-1}
+.slide.on>.prox{align-self:flex-start}
+.slide.cover.on{display:block}
+.slide.cover.on::before,.slide.cover.on::after{content:none}
+.nw{white-space:nowrap}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h2{font-size:64px;font-weight:800;line-height:1.1;margin:0 0 48px;letter-spacing:-.01em;text-wrap:balance}
+h2 em,.cover h1 em{font-style:normal;color:var(--red)}
+p{margin:0}
+.big{font-size:40px;line-height:1.4}
+.mid{font-size:32px;line-height:1.45}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;align-items:center;gap:22px;border-top:1px solid var(--line);padding-top:22px;font-size:22px;color:var(--muted)}
+.foot .lg{display:flex;align-items:center;gap:14px}.foot .lg img.u{height:40px}.foot .lg img.d{height:40px}.foot .lg i{width:1px;height:34px;background:var(--line)}
+.foot .pg{margin-left:auto;font-weight:700;color:var(--ink)}
+/* capa */
+.cover{padding:96px 140px 0}
+.cover .logos{display:flex;align-items:center;gap:28px}.cover .logos img.u{height:96px}.cover .logos img.d{height:96px}.cover .logos i{width:2px;height:80px;background:var(--line)}
+.cover .selo{margin-top:120px;font-size:26px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.cover .num{margin-top:18px;font-size:34px;font-weight:600;color:var(--muted)}
+.cover h1{margin:10px 0 0;font-size:120px;line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.cover .apoio{margin-top:34px;font-size:36px;color:var(--muted);max-width:1300px}
+.cover .ver{margin-top:28px;font-size:22px;color:var(--muted)}
+.cover .faixa{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--ink);color:#fff;padding:0 140px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cover .faixa b{font-size:28px;font-weight:700}.cover .faixa span{font-size:24px;opacity:.85}
+/* vídeo */
+.video{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:100px;align-items:center}
+.vcard{background:var(--card);border-left:8px solid var(--red);border-radius:16px;padding:44px 48px;display:grid;gap:22px}
+.vcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.vcard .tt{font-size:32px;font-weight:700;line-height:1.25}
+.vcard .dd{font-size:24px;color:var(--muted)}
+.vbtn{justify-self:start;font:inherit;font-size:26px;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:12px;padding:16px 30px;text-decoration:none}
+.quote{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.quote em{font-style:normal;color:var(--red)}
+/* pressões */
+.falas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fala{border:2px solid var(--line);border-radius:22px;padding:52px 48px 44px;font-size:36px;line-height:1.4;position:relative}
+.fala::before{content:"“";position:absolute;top:-58px;left:36px;font-size:110px;line-height:1;color:var(--line);font-weight:800;background:#fff;padding:0 10px}
+.fala small{display:block;margin-top:18px;font-size:22px;color:var(--muted)}
+.virada{margin-top:56px;background:var(--card);color:var(--ink);border-left:8px solid var(--red);border-radius:16px;padding:40px 52px;font-size:40px;line-height:1.35;font-weight:600}
+.virada em{font-style:normal;color:var(--red)}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:330px}
+.nv{font:inherit;cursor:pointer;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 30px;text-align:left;transition:background .2s,color .2s}
+.nv b{font-size:38px;font-weight:800}.nv span{font-size:22px;color:var(--muted)}
+.nv:nth-child(1){height:42%}.nv:nth-child(2){height:68%}.nv:nth-child(3){height:100%}
+.nv[aria-pressed=true]{background:var(--red);color:#fff}.nv[aria-pressed=true] span{color:#fff;opacity:.9}
+.nv:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.base{height:6px;background:var(--ink);border-radius:3px}
+.nvtxt{margin-top:40px;min-height:170px;font-size:34px;line-height:1.45;border-left:6px solid var(--ink);padding-left:34px}
+.nvtxt b{color:var(--red)}
+.dica{font-size:22px;color:var(--muted);margin-top:14px}
+/* controles */
+#ctl{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:5;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{font:600 13px var(--font);color:#fff;background:rgba(40,36,37,.85);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 11px;cursor:pointer}
+</style><style>
+.extremos{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
+.ext{border-radius:22px;padding:44px 48px;background:var(--card);display:grid;gap:16px;align-content:start}
+.ext b{font-size:40px;font-weight:800}
+.ext p{font-size:32px;line-height:1.4;color:var(--muted)}
+.ext .ic{font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.dica3{display:flex;gap:28px;margin-top:20px}
+.dica3 span{font-size:110px;font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.tog{display:flex;gap:16px;margin-bottom:36px}
+.tog button{font:inherit;font-size:28px;font-weight:700;padding:18px 34px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog button:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.leit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.leit .col{border-left:6px solid var(--ink);padding-left:34px;display:grid;gap:14px;align-content:start}
+.leit .col h3{margin:0;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.leit .col p{font-size:34px;line-height:1.4}
+.leit .col.ensina{border-color:var(--red)}
+.prox{margin-top:60px;display:inline-flex;gap:18px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:16px 34px;font-size:28px}
+.prox b{color:var(--red)}
+</style>
+<style>
+.cover h1{font-size:116px;max-width:1640px}
+.abre{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:80px;align-items:center}
+.pcard{background:var(--card);border-radius:22px;padding:44px 48px;display:grid;gap:18px}
+.pcard .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.pcard .tt{font-size:32px;line-height:1.4;font-weight:600}
+.fluxo{display:grid;gap:34px}
+.passos{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.ps{font:inherit;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:16px 10px;display:grid;gap:8px;justify-items:center;text-align:center;font-size:21px;font-weight:700;line-height:1.2;position:relative}
+.ps i{font-style:normal;width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;font-weight:800}
+.ps[aria-pressed=true]{border-color:var(--red)}
+.ps[aria-pressed=true] i{background:var(--red);color:#fff}
+.ps:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.ciclo{grid-column:5/8;display:grid;gap:6px;justify-items:center;margin-top:-4px}
+.ciclo svg{width:100%;height:46px;display:block}
+.ciclo span{font-size:22px;font-weight:700;color:var(--red);text-align:center;line-height:1.25}
+.fluxo{gap:26px}
+.pdet{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px}
+.pdet div{background:var(--card);border-radius:18px;padding:30px 34px;display:grid;gap:10px;align-content:start}
+.pdet div:first-child{background:#fff;border:3px solid var(--red)}
+.pdet span{font-size:19px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.pdet div:first-child span{color:var(--red)}
+.pdet b{font-size:32px;line-height:1.2}
+.pdet p{font-size:25px;line-height:1.45}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cd{background:var(--card);border-radius:20px;padding:36px 40px;display:grid;gap:14px;align-content:start}
+.cd.r{background:#fff;border:3px solid var(--red)}
+.cd .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}.cd.r .et{color:var(--red)}
+.cd b{font-size:36px;line-height:1.2}.cd p{font-size:26px;line-height:1.45}
+.mods{display:grid;grid-template-columns:560px minmax(0,1fr);gap:56px;align-items:center}
+.mlist{display:grid;gap:12px}
+.mb{font:inherit;cursor:pointer;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 24px;font-size:27px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.mb small{font-size:20px;font-weight:600;font-style:italic;color:var(--muted)}
+.mb[aria-pressed=true] small{color:#fff;opacity:.85}
+.mb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mb:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.quem{display:grid;gap:22px}
+.qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.qc{border-radius:18px;padding:26px 28px;display:grid;gap:10px;justify-items:center;text-align:center;background:var(--card)}
+.qc span{font-size:20px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.qc b{font-size:30px}
+.qc em{font-style:normal;font-size:24px;font-weight:700;border-radius:999px;padding:6px 18px}
+.qc em.s{background:var(--ink);color:#fff}.qc em.n{background:#fff;color:var(--red);border:2px solid var(--red)}
+.mtx{font-size:27px;line-height:1.45}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cr{background:var(--card);border-radius:18px;padding:28px 30px;display:grid;gap:10px;align-content:start}
+.cr i{font-style:normal;font-size:20px;font-weight:800;color:var(--red)}
+.cr b{font-size:28px;line-height:1.2}.cr p{font-size:23px;line-height:1.4}
+.dec{display:grid;grid-template-columns:560px minmax(0,1fr);gap:56px;align-items:center}
+.dlist{display:grid;gap:12px}
+.db{font:inherit;cursor:pointer;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:16px 24px;font-size:26px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.db small{font-size:19px;font-weight:600;font-style:italic;color:var(--muted)}
+.db[aria-pressed=true]{border-color:var(--red);background:var(--card)}
+.db:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.dcard{display:grid;gap:20px}
+.dcard h3{margin:0;font-size:44px;font-weight:800;line-height:1.15}
+.dcard p{font-size:29px;line-height:1.45}
+.dcard .faz{border-left:6px solid var(--red);padding-left:26px}
+.dcard .faz span{display:block;font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+.etapas4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.e4{background:var(--card);border-radius:20px;padding:34px 34px;display:grid;gap:12px;align-content:start}
+.e4 .n{font-size:64px;font-weight:800;color:var(--red);line-height:1}
+.e4 b{font-size:30px;line-height:1.2}.e4 p{font-size:24px;line-height:1.4}
+.visao{margin-top:34px;border-left:8px solid var(--red);background:var(--card);border-radius:0 18px 18px 0;padding:26px 38px;display:grid;gap:8px}
+.visao .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.visao p{font-size:28px;line-height:1.45}
+.visao em{font-style:normal;font-weight:700}
+.carta{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:56px;align-items:center}
+.doc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:34px 40px;display:grid;gap:16px;font-size:24px;line-height:1.45;box-shadow:0 18px 40px rgba(40,36,37,.08)}
+.doc .c{background:var(--card);border-left:5px solid var(--ink);padding:12px 18px;font-style:italic}
+.doc .r{border-left:5px solid var(--red);padding:4px 18px}
+.doc .m{color:var(--muted);font-size:21px}
+.carta ol{margin:0;padding-left:34px;font-size:27px;line-height:1.5;display:grid;gap:12px}
+.qz{display:grid;gap:22px}
+.coment{background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:22px 30px;font-size:27px;line-height:1.45}
+.coment span{display:block;font-size:19px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+.opts{display:grid;gap:12px}
+.op{font:inherit;cursor:pointer;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:16px 24px;font-size:25px;line-height:1.4}
+.op:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.op.ok{border-color:var(--ink);background:var(--card)}
+.op.no{border-color:var(--red)}
+.fbk{font-size:24px;line-height:1.4;color:var(--muted);min-height:68px}
+.fbk b{color:var(--ink)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cam{border-radius:22px;padding:40px 46px;display:grid;gap:16px;align-content:start;background:var(--card)}
+.cam.r{background:#fff;border:3px solid var(--red)}
+.cam .et{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--muted)}.cam.r .et{color:var(--red)}
+.cam ul{margin:0;padding-left:30px;font-size:27px;line-height:1.5;display:grid;gap:8px}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv2{background:var(--card);border-radius:18px;padding:30px 32px;display:grid;gap:10px;align-content:start}
+.rv2 b{font-size:30px;line-height:1.2}.rv2 p{font-size:24px;line-height:1.4}
+.rv2.r{background:#fff;border:3px solid var(--red)}
+.pergs{display:grid;gap:14px;counter-reset:q}
+.pergs p{counter-increment:q;font-size:32px;line-height:1.35;display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:baseline}
+.pergs p::before{content:counter(q,decimal-leading-zero);font-weight:800;color:var(--red);font-size:30px}
+.fonte2{font-size:20px;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide cover" data-t="Capa">
+  <div class="logos"><img class="u" src="../../upe.png" alt="Universidade de Pernambuco (UPE)"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></div>
+  <p class="selo">ESCRITA CIENTÍFICA · PÓS-GRADUAÇÃO</p>
+  <p class="num">Aula 15</p>
+  <h1>Como funciona a <em>revisão por pares?</em></h1>
+  <p class="apoio">Da submissão à decisão, e como responder aos pareceres</p>
+  <p class="ver">Versão 3 · dezembro de 2026</p>
+  <div class="faixa"><b>Grupo de Pesquisa em Transformação Digital</b><span>Universidade de Pernambuco (UPE) · Profa. Patricia Takako Endo</span></div>
+</section>
+<section class="slide" data-t="Pergunta de abertura">
+  <div class="abre">
+    <div>
+      <p class="mid muted" style="margin-bottom:28px">O artigo está pronto, a revista escolhida, o arquivo enviado…</p>
+      <p class="quote">Você clicou em Submeter. <em>E agora?</em></p>
+    </div>
+    <div class="pcard"><span class="et">ANTES DE COMEÇAR</span><span class="tt">Quem você imagina que lê o seu artigo antes de ele ser publicado? E o que essas pessoas procuram?</span></div>
+  </div>
+</section>
+<section class="slide" data-t="O caminho do manuscrito">
+  <h2>O caminho <em>do manuscrito</em></h2>
+  <div class="fluxo">
+    <div class="passos" role="group" aria-label="Etapas">
+      <button class="ps" data-k="0" aria-pressed="true"><i>1</i>Submissão</button>
+      <button class="ps" data-k="1" aria-pressed="false"><i>2</i>Triagem técnica</button>
+      <button class="ps" data-k="2" aria-pressed="false"><i>3</i>Avaliação do editor</button>
+      <button class="ps" data-k="3" aria-pressed="false"><i>4</i>Convite a revisores</button>
+      <button class="ps" data-k="4" aria-pressed="false"><i>5</i>Revisão</button>
+      <button class="ps" data-k="5" aria-pressed="false"><i>6</i>Decisão</button>
+      <button class="ps" data-k="6" aria-pressed="false"><i>7</i>Nova versão</button>
+      <button class="ps" data-k="7" aria-pressed="false"><i>8</i>Aceite e produção</button>
+      <div class="ciclo"><svg viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M590 4 V24 Q590 40 574 40 H26 Q10 40 10 24 V10" fill="none" stroke="#D11615" stroke-width="4" stroke-linecap="round"/><path d="M1 16 L10 3 L19 16" fill="none" stroke="#D11615" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Revisão, decisão e nova versão podem se repetir: 2, 3 ou mais rodadas até o aceite (ou a rejeição)</span></div>
+    </div>
+    <div class="pdet">
+      <div><span>O QUE ACONTECE</span><b id="f_t"></b><p id="f_o"></p></div>
+      <div><span>QUEM AGE</span><p id="f_q"></p></div>
+      <div><span>O QUE VOCÊ PODE VER NO SISTEMA</span><p id="f_s"></p></div>
+    </div>
+  </div>
+  <p class="fonte2">Os nomes das etapas e dos status mudam de revista para revista e de sistema para sistema.</p>
+</section>
+<section class="slide" data-t="Quem faz o quê">
+  <h2>Quem faz o quê <em>na revisão</em></h2>
+  <div class="tres">
+    <div class="cd rv"><span class="et">AUTORAS E AUTORES</span><b>Submetem e respondem</b><p>Enviam o manuscrito, leem os pareceres, revisam o texto e explicam cada mudança numa carta de resposta.</p></div>
+    <div class="cd r rv"><span class="et">EDITORA OU EDITOR</span><b>Decide</b><p>Avalia se o artigo cabe na revista, escolhe os revisores, pesa os pareceres e toma a decisão. Os revisores recomendam; quem decide é o editor.</p></div>
+    <div class="cd rv"><span class="et">REVISORAS E REVISORES</span><b>Avaliam e recomendam</b><p>Especialistas da área, em geral dois ou três, que leem o manuscrito, apontam problemas e sugerem melhorias.</p></div>
+  </div>
+</section>
+<section class="slide" data-t="Modelos de revisão">
+  <h2>Quem sabe <em>quem é quem?</em></h2>
+  <div class="mods">
+    <div class="mlist" role="group" aria-label="Modelos">
+      <button class="mb" data-k="0" aria-pressed="true">Simples-anônima<small>single-blind</small></button>
+      <button class="mb" data-k="1" aria-pressed="false">Duplo-anônima<small>double-blind</small></button>
+      <button class="mb" data-k="2" aria-pressed="false">Triplo-anônima<small>triple-blind · rara</small></button>
+      <button class="mb" data-k="3" aria-pressed="false">Aberta<small>open review</small></button>
+      <button class="mb" data-k="4" aria-pressed="false">Transparente<small>transparent review</small></button>
+    </div>
+    <div class="quem">
+      <div class="qrow">
+        <div class="qc"><span>A REVISORA SABE QUEM ESCREVEU?</span><em id="m_a"></em></div>
+        <div class="qc"><span>A AUTORA SABE QUEM REVISOU?</span><em id="m_b"></em></div>
+        <div class="qc"><span>O EDITOR SABE QUEM ESCREVEU?</span><em id="m_c"></em></div>
+      </div>
+      <p class="mtx" id="m_t"></p>
+    </div>
+  </div>
+  <p class="fonte2">Wiley, "Types of peer review"; ACM, "Levels of anonymity and confidentiality in peer review". Hoje muitas editoras preferem "anonymized" a "blind" (single-anonymized, double-anonymized). A revista informa o modelo nas instruções aos autores.</p>
+</section>
+<section class="slide" data-t="O que o revisor avalia">
+  <h2>O que a revisora <em>procura no seu artigo</em></h2>
+  <div class="crit">
+    <div class="cr rv"><i>01</i><b>Pergunta e originalidade</b><p>O problema é relevante? O que o artigo acrescenta ao que já se sabe?</p></div>
+    <div class="cr rv"><i>02</i><b>Método</b><p>O desenho responde à pergunta? Dá para reproduzir com o que foi descrito?</p></div>
+    <div class="cr rv"><i>03</i><b>Resultados e conclusões</b><p>Os dados sustentam o que se conclui, ou a conclusão vai além deles?</p></div>
+    <div class="cr rv"><i>04</i><b>Clareza e literatura</b><p>O texto é claro? As referências são atuais e pertinentes? Há questões éticas?</p></div>
+  </div>
+  <p class="virada rv">Antes de submeter, leia o seu artigo <em>como se fosse a revisora.</em></p>
+</section>
+<section class="slide" data-t="As decisões">
+  <h2>As decisões possíveis <em>e o que fazer com cada uma</em></h2>
+  <div class="dec">
+    <div class="dlist" role="group" aria-label="Decisões">
+      <button class="db" data-k="0" aria-pressed="false">Rejeição sem revisão<small>desk reject</small></button>
+      <button class="db" data-k="1" aria-pressed="false">Rejeição<small>reject</small></button>
+      <button class="db" data-k="2" aria-pressed="false">Rejeição com convite<small>reject &amp; resubmit</small></button>
+      <button class="db" data-k="3" aria-pressed="true">Grandes revisões<small>major revision</small></button>
+      <button class="db" data-k="4" aria-pressed="false">Pequenas revisões<small>minor revision</small></button>
+      <button class="db" data-k="5" aria-pressed="false">Aceite<small>accept</small></button>
+    </div>
+    <div class="dcard"><h3 id="d_t"></h3><p id="d_o"></p><div class="faz"><span>O QUE FAZER</span><p id="d_f"></p></div></div>
+  </div>
+</section>
+<section class="slide" data-t="Ler um parecer">
+  <h2>Como ler um parecer <em>sem se desesperar</em></h2>
+  <div class="etapas4">
+    <div class="e4 rv"><span class="n">1</span><b>Dê um tempo</b><p>Leia tudo e espere um dia antes de responder. A primeira leitura quase sempre parece mais dura do que o parecer é.</p></div>
+    <div class="e4 rv"><span class="n">2</span><b>Monte uma tabela</b><p>Um comentário por linha: quem pediu, o que pediu, o que você vai fazer e onde no texto.</p></div>
+    <div class="e4 rv"><span class="n">3</span><b>Classifique</b><p>Corrigir, esclarecer ou discordar com argumentos. Nenhum comentário fica sem resposta.</p></div>
+    <div class="e4 rv"><span class="n">4</span><b>Divida o trabalho</b><p>Combine com os coautores quem responde cada ponto e quando a nova versão fica pronta.</p></div>
+  </div>
+  <div class="visao rv"><span class="et">NA VISÃO DA PROFESSORA</span><p>O processo também tem um pouco de "sorte": depende muito de quem revisa o nosso artigo. Às vezes o revisor não faz uma boa revisão, ou não é da nossa área. <em>Um parecer duro nem sempre diz o quanto o seu trabalho vale: não se desespere antes da hora.</em></p></div>
+</section>
+<section class="slide" data-t="A carta de resposta">
+  <h2>A carta de resposta <em>aos revisores</em></h2>
+  <div class="carta">
+    <ol>
+      <li class="rv">Agradeça ao editor e aos revisores, em uma ou duas frases.</li>
+      <li class="rv">Copie cada comentário, na ordem, e responda logo abaixo.</li>
+      <li class="rv">Diga o que mudou e onde: seção, página e linha.</li>
+      <li class="rv">Destaque as mudanças no manuscrito, como a revista pedir.</li>
+      <li class="rv">Quando discordar, explique com argumentos e referências.</li>
+    </ol>
+    <div class="doc rv">
+      <span class="m">Revisor 2 · Comentário 3</span>
+      <span class="c">"Não está claro por que os pacientes com dados incompletos foram excluídos."</span>
+      <span class="r">Agradecemos o comentário. Acrescentamos ao Método o critério de exclusão e o número de registros excluídos (n = 112), além de uma análise de sensibilidade com esses registros no Material Suplementar S2.</span>
+      <span class="m">Mudança: Método, p. 6, linhas 140–148.</span>
+    </div>
+  </div>
+  <p class="fonte2">Exemplo criado para a aula.</p>
+</section>
+<section class="slide" data-t="Qual resposta é melhor">
+  <h2>Qual resposta <em>você mandaria?</em></h2>
+  <div class="qz">
+    <div class="coment"><span>COMENTÁRIO DO REVISOR 1 · EXEMPLO CRIADO PARA A AULA</span>"O tamanho da amostra parece pequeno para as conclusões apresentadas."</div>
+    <div class="opts" id="opts">
+      <button class="op" data-ok="0" data-f="Responder na defensiva não convence o editor e não melhora o artigo.">"Discordamos. A amostra é adequada, como qualquer especialista da área sabe."</button>
+      <button class="op" data-ok="0" data-f="Vaga demais: o revisor não sabe o que mudou nem onde procurar.">"Obrigado pelo comentário. O texto foi revisado."</button>
+      <button class="op" data-ok="1" data-f="Reconhece o ponto, mostra o que mudou e onde, e ajusta a conclusão ao que os dados permitem.">"Obrigado. Incluímos o cálculo do tamanho da amostra (Método, p. 5) e suavizamos as conclusões, que agora falam em associação, não em efeito (Discussão, p. 12)."</button>
+    </div>
+    <p class="fbk" id="fbk">Escolha uma resposta.</p>
+  </div>
+</section>
+<section class="slide" data-t="Quando o revisor está errado">
+  <h2>E quando o revisor <em>está errado?</em></h2>
+  <div class="duas">
+    <div class="cam rv"><span class="et">EVITE</span><ul><li>Ignorar o comentário</li><li>Responder com ironia ou irritação</li><li>Mudar o texto só para agradar, contra o que os dados mostram</li></ul></div>
+    <div class="cam r rv"><span class="et">FAÇA</span><ul><li>Agradeça e explique por que discorda</li><li>Mostre dados, análises ou referências</li><li>Se o revisor não entendeu, o leitor também pode não entender: esclareça o texto</li></ul></div>
+  </div>
+  <p class="virada rv">A carta é lida pelo editor, <em>que decide com base nos argumentos.</em></p>
+</section>
+<section class="slide" data-t="Quando você é a revisora">
+  <h2>E quando você <em>for a revisora</em></h2>
+  <div class="rev">
+    <div class="rv2 rv"><b>Aceite só o que sabe avaliar</b><p>Revise apenas quando tiver a competência na área e tempo para cumprir o prazo.</p></div>
+    <div class="rv2 rv"><b>Declare conflitos</b><p>Ex-orientandos, coautores, colegas próximos ou concorrentes diretos: avise o editor.</p></div>
+    <div class="rv2 r rv"><b>Mantenha o sigilo</b><p>O manuscrito é confidencial. Algumas editoras, como a Elsevier, pedem que ele não seja enviado a ferramentas de IA generativa: confira a política da revista.</p></div>
+    <div class="rv2 rv"><b>Seja específica</b><p>Aponte o problema, diga onde está e sugira como resolver.</p></div>
+    <div class="rv2 rv"><b>Seja respeitosa</b><p>Critique o trabalho, não as pessoas. O anonimato não autoriza grosseria.</p></div>
+    <div class="rv2 rv"><b>Recomende, não decida</b><p>Separe os comentários para os autores das observações confidenciais ao editor.</p></div>
+  </div>
+  <p class="fonte2">COPE, Ethical guidelines for peer reviewers (versão 2, 2017); Elsevier, política de IA generativa para revisores. Sobre o peso de revisar, veja o Divã acadêmico D3.</p>
+</section>
+<section class="slide" data-t="Perguntas para conversar">
+  <h2>Perguntas <em>para conversar</em></h2>
+  <div class="pergs">
+    <p class="rv">Você prefere ser avaliada em revisão simples-anônima, duplo-anônima ou aberta? Por quê?</p>
+    <p class="rv">Saber quem escreveu o artigo pode influenciar a revisora? Para o bem ou para o mal?</p>
+    <p class="rv">Se dois revisores discordam, um recomenda aceite e o outro rejeição, como o editor deveria decidir?</p>
+    <p class="rv">Publicar os pareceres junto com o artigo ajuda quem lê? E muda o jeito de revisar?</p>
+    <p class="rv">Se o resultado depende em parte de quem revisa, o que deixaria o processo mais justo?</p>
+  </div>
+</section>
+<footer class="foot" id="foot" hidden><span class="lg"><img class="u" src="../../upe.png" alt="UPE"><i></i><img class="d" src="../../logo.png" alt="dotLAB"></span><span>Escrita Científica · Aula 15 · Como funciona a revisão por pares?</span><span class="pg" id="pg"></span></footer>
+</div></div>
+<div id="ctl"><button id="bPrev" aria-label="Slide anterior">←</button><button id="bNext" aria-label="Próximo slide">→</button><button id="bFs">Tela cheia (F)</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage'), slides=[...document.querySelectorAll('.slide')], foot=document.getElementById('foot'), pg=document.getElementById('pg');
+let i=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n,fromEnd){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.rv').forEach(r=>r.classList.toggle('show',!!fromEnd));
+  foot.hidden=i===0; pg.textContent=(i+1)+' / '+slides.length;
+  if(location.hash!=='#s'+(i+1)) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){const r=slides[i].querySelector('.rv:not(.show)'); if(r) r.classList.add('show'); else if(i<slides.length-1) show(i+1);}
+function prev(){const s=[...slides[i].querySelectorAll('.rv.show')]; if(s.length) s[s.length-1].classList.remove('show'); else if(i>0) show(i-1,true);}
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F') fs();
+});
+document.getElementById('bNext').onclick=next; document.getElementById('bPrev').onclick=prev; document.getElementById('bFs').onclick=fs;
+addEventListener('resize',fit);
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/); if(m && +m[1]-1!==i) show(+m[1]-1,true);});
+
+const FL=[
+ ['Submissão','Você envia pelo sistema da revista o manuscrito, a carta ao editor e os documentos pedidos.','Autoras e autores.','"Submitted to journal" ou "Submetido".'],
+ ['Triagem técnica','A equipe editorial confere formatação, documentos, declarações e, em muitas revistas, similaridade de texto.','Equipe editorial.','O manuscrito pode voltar para ajustes antes de seguir.'],
+ ['Avaliação do editor','O editor decide se o artigo cabe no escopo e tem qualidade para ir à revisão. Muitos param aqui.','Editor-chefe ou editor associado.','"With editor". Pode vir a rejeição sem revisão.'],
+ ['Convite a revisores','O editor convida especialistas. Vários recusam, e isso costuma ser o que mais atrasa.','Editor e revisores.','"Reviewer(s) invited" ou "Under review".'],
+ ['Revisão','Cada revisor lê, escreve o parecer e faz uma recomendação ao editor.','Revisoras e revisores.','"Under review"; depois, "Required reviews completed".'],
+ ['Decisão','O editor pesa os pareceres e decide: aceite, revisões ou rejeição. Depois de cada nova versão, há uma nova decisão.','Editor.','"Decision in process"; em seguida, a carta de decisão.'],
+ ['Nova versão','Você revisa o texto e responde a cada comentário numa carta. A nova versão volta aos revisores, e o ciclo revisão, decisão e nova versão pode se repetir duas, três ou mais vezes.','Autoras e autores; depois, editor e revisores.','"Revision submitted".'],
+ ['Aceite e produção','Depois do aceite, vêm a revisão do texto, as provas e a publicação.','Equipe de produção e autores.','"Accepted"; depois, as provas para conferir.']];
+function setF(k){document.querySelectorAll('.ps').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const f=FL[+k];
+  ['f_t','f_o','f_q','f_s'].forEach((id,i)=>document.getElementById(id).textContent=f[i]);}
+document.querySelectorAll('.ps').forEach(b=>b.onclick=()=>setF(b.dataset.k));setF('0');
+const MD=[[1,0,1,'A mais comum nas ciências: os revisores sabem quem são os autores, mas os autores não sabem quem os revisou.'],
+ [0,0,1,'Nem revisores nem autores sabem quem é o outro. Comum nas ciências sociais e nas humanidades; o manuscrito precisa ser anonimizado.'],
+ [0,0,0,'Além de autores e revisores, também o editor não sabe quem escreveu. Aparece nas descrições de editoras como Wiley e Sage, mas é menos comum que os outros modelos.'],
+ [1,1,1,'As identidades são conhecidas. Não há uma definição única: em algumas revistas, os pareceres também são publicados.'],
+ [3,2,1,'O processo é mostrado: pareceres, decisões e respostas são publicados junto com o artigo, e os revisores podem escolher se assinam.']];
+function lab(v){return v===1?['Sim','s']:v===2?['Se assinar','n']:v===3?['Depende','n']:['Não','n'];}
+function setM(k){document.querySelectorAll('.mb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const m=MD[+k];
+  ['m_a','m_b','m_c'].forEach((id,i)=>{const e=document.getElementById(id);const l=lab(m[i]);e.textContent=l[0];e.className=l[1];});
+  document.getElementById('m_t').textContent=m[3];}
+document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>setM(b.dataset.k));setM('0');
+const DC=[['Rejeição sem revisão','O editor decide sem enviar aos revisores, em geral por escopo, qualidade ou formato.','Leia o motivo, ajuste o texto e a carta ao editor, e escolha outra revista com escopo mais próximo.'],
+ ['Rejeição','Depois da revisão, a revista decide não publicar.','Use os pareceres para melhorar o artigo antes de enviar a outra revista. Eles são uma revisão de graça.'],
+ ['Rejeição com convite','O artigo não pode ser aceito como está, mas a revista aceita uma nova submissão depois de mudanças profundas.','Trate como grandes revisões: responda a tudo e explique as mudanças na nova submissão.'],
+ ['Grandes revisões','O artigo pode ser publicado se problemas importantes forem resolvidos, em geral com nova rodada de revisão.','Monte a tabela de comentários, combine prazos com os coautores e responda ponto a ponto.'],
+ ['Pequenas revisões','Faltam ajustes menores: clareza, figuras, referências.','Faça as mudanças, responda a cada ponto e devolva dentro do prazo.'],
+ ['Aceite','O artigo foi aceito.','Comemore, confira as provas com cuidado e divulgue quando sair.']];
+function setD(k){document.querySelectorAll('.db').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=DC[+k];
+  ['d_t','d_o','d_f'].forEach((id,i)=>document.getElementById(id).textContent=d[i]);}
+document.querySelectorAll('.db').forEach(b=>b.onclick=()=>setD(b.dataset.k));setD('3');
+document.querySelectorAll('#opts .op').forEach(b=>b.onclick=()=>{document.querySelectorAll('#opts .op').forEach(x=>x.classList.remove('ok','no'));
+  const ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'no');document.getElementById('fbk').innerHTML='<b>'+(ok?'Essa. ':'Não é a melhor. ')+'</b>'+b.dataset.f;});
+
+fit();
+const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0, !!m);
+}
+</script>
+</body></html>

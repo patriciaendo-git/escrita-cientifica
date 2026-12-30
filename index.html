@@ -30,6 +30,7 @@ h1 em{font-style:normal;color:var(--redText)}
 .turma{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--redText);border:1.5px solid var(--red);border-radius:999px;padding:1px 10px;vertical-align:2px;white-space:nowrap}
 .lede{color:var(--muted);max-width:62ch}
 .lede.prof{font-size:16px;font-weight:600;color:var(--fg)}
+.lede.nivel{font-size:14px;font-weight:600;margin-top:4px}
 section{margin-top:44px}
 h2{font-size:22px;font-weight:700;margin-bottom:6px}
 .sub{color:var(--muted);max-width:none;margin-bottom:18px}
@@ -85,11 +86,12 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display
     <div class="txt">
       <h1>Escrita <em>Científica</em></h1>
       <p class="lede prof">Profa. Patricia Takako Endo · UPE Caruaru<span class="turma" id="turma"></span></p>
+      <p class="lede nivel">Graduação e pós-graduação</p>
     </div>
   </header>
 <script>
 /* SEMESTRE DA TURMA: troque aqui a cada oferta da disciplina (ex.: "2027.1"). */
-const SEMESTRE = "2026.2";
+const SEMESTRE = "2027.1";
 document.getElementById("turma").textContent = "Turma " + SEMESTRE;
 </script>
 
@@ -140,24 +142,27 @@ const AULAS = [
   {n:"12", t:"Discussão e conclusão", d:"Interpretar os resultados, comparar com a literatura e reconhecer as limitações.", aula:{}, apostila:{}},
   {n:"13", t:"Citações e referências", d:"Quando e como citar, normas ABNT e outros estilos.", aula:{}, apostila:{}},
   {n:"14", t:"O que evitar no texto científico", d:"Três problemas que irritam quem revisa: falta de padronização, encheção de linguiça e título e resumo sem nexo.", video:{link:"https://www.instagram.com/p/Ddb2G6Fxjey/"}, aula:{pagina:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/o-que-evitar-no-texto-cientifico/o-que-evitar-no-texto-cientifico-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
-  {n:"15", t:"Escolher a revista e submeter", d:"Escopo, indicadores, revistas predatórias, carta ao editor e submissão.", aula:{}, apostila:{}},
-  {n:"16", t:"Revisão por pares", d:"Como funciona a revisão e como responder aos pareceres.", aula:{}, apostila:{}},
-  {n:"17", t:"Apresentar a pesquisa", d:"Apresentação oral e pôster em eventos científicos.", aula:{}, apostila:{}}
+  {n:"15", t:"Como funciona a revisão por pares?", d:"O caminho do manuscrito, quem faz o quê, modelos de revisão, as decisões possíveis, a carta de resposta e as responsabilidades de quem revisa.", aula:{pagina:"aulas/como-funciona-a-revisao-por-pares/como-funciona-a-revisao-por-pares-material-da-aula.html", ver:"Versão 3 · dezembro de 2026"}, apostila:{arq:"aulas/como-funciona-a-revisao-por-pares/como-funciona-a-revisao-por-pares-material-de-estudo.pdf", pag:8, ver:"Versão 1.2 · dezembro de 2026"}},
+  {n:"16", t:"Apresentar a pesquisa", d:"Apresentação oral e pôster em eventos científicos.", aula:{}, apostila:{}},
+  {n:"17", t:"Encontrei um erro no meu artigo publicado. E agora?", d:"Por que a versão publicada não é reescrita, os tipos de aviso (corrigenda, errata, manifestação de preocupação e retratação), como pedir uma correção e o artigo como registro de uma trajetória.", video:{link:"https://www.instagram.com/reel/DbBHoR6vwmx/"}, aula:{pagina:"aulas/encontrei-um-erro-no-meu-artigo-publicado/encontrei-um-erro-no-meu-artigo-publicado-material-da-aula.html", ver:"Versão 2 · dezembro de 2026"}, apostila:{arq:"aulas/encontrei-um-erro-no-meu-artigo-publicado/encontrei-um-erro-no-meu-artigo-publicado-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}}
 ];
 const GRUPOS = [
   {t:"Fundamentos", d:"Por que escrevemos, como a leitura prepara a escrita e quais cuidados éticos ela exige.", ns:["01","02","03","04"]},
   {t:"Antes de escrever", d:"Da pergunta de pesquisa à literatura que sustenta o trabalho.", ns:["05","06","07"]},
   {t:"O artigo científico", d:"Cada parte do artigo, do título às referências, e o que evitar na hora de revisar o texto.", ns:["08","09","10","11","12","13","14"]},
-  {t:"Publicar e apresentar", d:"O caminho do manuscrito até a revista e até o público.", ns:["15","16","17"]}
+  {t:"Publicar e apresentar", d:"O caminho do manuscrito até a revista e até o público, e o que fazer depois de publicado.", ns:["15","16","17"]}
 ];
 const DIVA = [
   {n:"D1", t:"Escrita será uma atividade humana ou da máquina?", d:"O que já aconteceu com o código, com que textos a IA aprendeu a escrever e o que acontece conosco se delegarmos a escrita e a leitura à máquina.", aula:{pagina:"aulas/escrita-humana-ou-da-maquina/escrita-humana-ou-da-maquina-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/escrita-humana-ou-da-maquina/escrita-humana-ou-da-maquina-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}},
   {n:"D2", t:"A bola de neve da publicação científica", d:"Mais artigos, editoras sob tensão, mais tempo até publicar e uma cadeia de não publicação que vai da estudante à líder do grupo.", aula:{pagina:"aulas/a-bola-de-neve-da-publicacao-cientifica/a-bola-de-neve-da-publicacao-cientifica-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-publicacao-cientifica/a-bola-de-neve-da-publicacao-cientifica-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}, apoio:{arq:"aulas/a-bola-de-neve-da-publicacao-cientifica/o-problema-das-editoras-material-de-apoio.pdf", pag:8, ver:"Versão 1.0 · dezembro de 2026"}},
-  {n:"D3", t:"A bola de neve da revisão por pares", d:"Quanto custa revisar, por que revisar ficou menos atraente e o ciclo em que revisões menos precisas geram ainda mais submissões.", video:{link:"https://www.instagram.com/reel/DYrodFqCtie/"}, aula:{pagina:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-de-estudo.pdf", pag:7, ver:"Versão 1.0 · dezembro de 2026"}}
+  {n:"D3", t:"A bola de neve da revisão por pares", d:"Quanto custa revisar, por que revisar ficou menos atraente e o ciclo em que revisões menos precisas geram ainda mais submissões.", video:{link:"https://www.instagram.com/reel/DYrodFqCtie/"}, aula:{pagina:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/a-bola-de-neve-da-revisao-por-pares/a-bola-de-neve-da-revisao-por-pares-material-de-estudo.pdf", pag:7, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"D4", t:"Quem confere o artigo depois de publicado?", d:"Auditorias de artigos com IA, números de gerador aleatório apresentados como dados e o que isso ensina a quem escreve.", video:{link:"https://www.instagram.com/reel/DhjBkm2vHjv/"}, aula:{pagina:"aulas/quem-confere-o-artigo-depois-de-publicado/quem-confere-o-artigo-depois-de-publicado-material-da-aula.html", ver:"Versão 3 · dezembro de 2026"}, apostila:{arq:"aulas/quem-confere-o-artigo-depois-de-publicado/quem-confere-o-artigo-depois-de-publicado-material-de-estudo.pdf", pag:8, ver:"Versão 1.3 · dezembro de 2026"}}
 ];
 const VIDA = [
   {n:"V1", t:"Quais são as titulações acadêmicas?", d:"Da graduação ao doutorado, por que o pós-doutorado é estágio e não título, e o que é a livre-docência.", video:{link:"https://www.instagram.com/reel/DUlLlOHDtpY/"}, aula:{pagina:"aulas/quais-sao-as-titulacoes-academicas/quais-sao-as-titulacoes-academicas-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/quais-sao-as-titulacoes-academicas/quais-sao-as-titulacoes-academicas-material-de-estudo.pdf", pag:6, ver:"Versão 1.0 · dezembro de 2026"}},
-  {n:"V2", t:"Como usar a criatividade na escrita científica?", d:"Escrita literária e escrita científica, onde a criatividade cabe na pesquisa e como fazer um título criativo que continue informativo.", video:{link:"https://www.instagram.com/reel/DRMsDY1jnWj/"}, aula:{pagina:"aulas/como-usar-a-criatividade-na-escrita-cientifica/como-usar-a-criatividade-na-escrita-cientifica-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/como-usar-a-criatividade-na-escrita-cientifica/como-usar-a-criatividade-na-escrita-cientifica-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}}
+  {n:"V2", t:"O que é o PIBIC?", d:"O que é a iniciação científica, como uma bolsa é concedida, as regras da bolsa, os programas da família PIBIC e por onde começar.", video:{link:"https://www.instagram.com/reel/DVZPQrgAU0P/", link2:"https://www.instagram.com/reel/DVizeCLjn0V/"}, aula:{pagina:"aulas/o-que-e-o-pibic/o-que-e-o-pibic-material-da-aula.html", ver:"Versão 2 · dezembro de 2026"}, apostila:{arq:"aulas/o-que-e-o-pibic/o-que-e-o-pibic-material-de-estudo.pdf", pag:7, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"V3", t:"Como usar a criatividade na escrita científica?", d:"Escrita literária e escrita científica, onde a criatividade cabe na pesquisa e como fazer um título criativo que continue informativo.", video:{link:"https://www.instagram.com/reel/DRMsDY1jnWj/"}, aula:{pagina:"aulas/como-usar-a-criatividade-na-escrita-cientifica/como-usar-a-criatividade-na-escrita-cientifica-material-da-aula.html", ver:"Versão 1 · dezembro de 2026"}, apostila:{arq:"aulas/como-usar-a-criatividade-na-escrita-cientifica/como-usar-a-criatividade-na-escrita-cientifica-material-de-estudo.pdf", pag:5, ver:"Versão 1.0 · dezembro de 2026"}},
+  {n:"V4", t:"E quando dá vontade de desistir?", d:"A estratégia do espantalho para clarear um problema, o valor de uma pausa, conversar dentro e fora da academia e por que desistir não é uma derrota.", video:{link:"https://www.instagram.com/reel/DWCZCPBgux1/"}, aula:{pagina:"aulas/e-quando-da-vontade-de-desistir/e-quando-da-vontade-de-desistir-material-da-aula.html", ver:"Versão 2 · dezembro de 2026"}, apostila:{arq:"aulas/e-quando-da-vontade-de-desistir/e-quando-da-vontade-de-desistir-material-de-estudo.pdf", pag:4, ver:"Versão 1.0 · dezembro de 2026"}}
 ];
 const TIPOS = [["video","Vídeo"],["aula","Material da aula"],["apostila","Material de estudo"],["apoio","Material de apoio"]];
 
@@ -177,7 +182,9 @@ function preencher(box, m, tipo){
     box.querySelector(".meta2").textContent=info+(v?` · versão ${v[1]}`:"");
     box.querySelector("a").href=m.arq||m.link;
     if(pptx){ box.querySelector("a").textContent="Baixar"; box.querySelector("a").removeAttribute("target"); }
-    if(tipo==="video"){ box.querySelector("a").textContent="Assistir ↗"; box.querySelector("a").className="btn pri"; }
+    if(tipo==="video"){ box.querySelector("a").textContent="Assistir ↗"; box.querySelector("a").className="btn pri";
+      if(m.link2){ box.querySelector(".meta2").textContent="2 vídeos da professora no Instagram"; box.querySelector("a").textContent="Vídeo 1 ↗";
+        const b2=box.querySelector("a").cloneNode(); b2.textContent="Vídeo 2 ↗"; b2.href=m.link2; box.querySelector("a").after(b2); } }
     return true;
   }
   box.innerHTML=`<span class="st">${m.st==="rev"?"Em revisão":"Em preparação"}</span>`;
