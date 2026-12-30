@@ -27,10 +27,12 @@ aulas/<aula>/              os materiais de uma aula: material da aula (apresenta
    - material da aula (apresentação interativa): `aula:{pagina:"aulas/<aula>/<tema>-material-da-aula.html", ver:"Versão 1 · mês de ano"}`
    - vídeo: `video:{link:"https://www.instagram.com/p/..."}`
    - material de estudo em PDF: `apostila:{arq:"aulas/<aula>/<tema>-material-de-estudo.pdf", pag:14, ver:"Versão 1.0 · mês de ano"}`
+   - material de apoio em PDF (ex.: guia de leitura de um artigo): `apoio:{arq:"aulas/<aula>/<arquivo>.pdf", pag:7, ver:"Versão 1.0 · mês de ano"}`
+   - aula com dois vídeos: `video:{link:"…", link2:"…"}` (aparecem os botões Vídeo 1 e Vídeo 2).
    - material previsto, ainda sem arquivo: `{}` (aparece como “Em preparação”); material que não existe na aula: `null`.
-3. Para mudar as aulas ou os blocos, edite as listas `AULAS` e `GRUPOS` no mesmo arquivo. Os encontros do **Divã acadêmico** (conversas sem gabarito, fora da sequência das aulas) ficam na lista `DIVA`, no mesmo formato.
+3. Para mudar as aulas ou os blocos, edite as listas `AULAS` e `GRUPOS` no mesmo arquivo. Os encontros do **Divã acadêmico** (conversas fora da sequência das aulas) ficam na lista `DIVA`, e as aulas do bloco **Vida acadêmica** (carreira de quem pesquisa) ficam na lista `VIDA`, no mesmo formato.
 4. Para atualizar um arquivo, envie com o mesmo nome e mude a versão em `ver`.
 
 ## Mudar o semestre
 
-No início de cada oferta, abra `index.html`, procure a linha `const SEMESTRE = "2026.2";` (logo depois do cabeçalho) e troque pelo semestre da nova turma, por exemplo `"2027.1"`. O selo "Turma 2026.2" no topo do site muda sozinho. Os materiais das aulas não precisam ser alterados.
+No início de cada oferta, abra `index.html`, procure a linha `const SEMESTRE = "2027.1";` (logo depois do cabeçalho) e troque pelo semestre da nova turma, por exemplo `"2027.2"`. O selo "Turma 2027.1" no topo do site muda sozinho. A linha "Graduação e pós-graduação", logo abaixo, indica os níveis em que a disciplina é oferecida. Os materiais das aulas não precisam ser alterados.
